@@ -1,0 +1,21 @@
+# Nix build results
+result
+result-*
+
+# VM disk images (built by nixos-rebuild build-vm, never committed)
+*.qcow2
+
+# Nix development
+.direnv/
+.envrc
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
