@@ -18,6 +18,7 @@
     ../../features/catp-yazi       # file explorer (secondary)
     ../../features/omniladder-nvim     # editor (secondary)
     ../../features/catp-wofi         # app launcher (Super+Space)
+    ../../features/claude-code       # Claude Code CLI (unfree)
     ../../hosts/options.nix               # schema for my.hardware.*
     ../../modules/omniladder.nix          # the omniladder user
     ../../modules/autologin.nix           # greetd autologin module
@@ -38,6 +39,7 @@
     "catp-yazi"
     "omniladder-nvim"
     "catp-wofi"
+    "claude-code"
   ];
 
   # The omniladder password hash, decrypted by agenix at activation.
