@@ -1,0 +1,37 @@
+# Local development
+hidden/
+reference_code/
+result
+result-*
+
+# Nix build outputs
+.direnv/
+.envrc
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Secrets (unencrypted)
+secrets/*.txt
+secrets/*.key
+*.pem
+!*.age
+
+# Terraform/OpenTofu state
+cloud/.terraform/
+cloud/*.tfstate
+cloud/*.tfstate.backup
+cloud/terraform.tfvars
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+.cache/
