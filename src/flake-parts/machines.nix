@@ -2,20 +2,24 @@
 { self, inputs, ... }: {
   flake.nixosConfigurations = {
     # Main admin computer: laptop-station role on the ASUS Vivobook hardware
-    Dustin-Vivobook-Nix = inputs.nixpkgs.lib.nixosSystem {
+    Vivobook = inputs.nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs self; };
       modules = [
+        # Enable Flakes and such per system
+        { nix.settings.experimental-features = [ "nix-command" "flakes" ]; }
+
         # Per-system modules (flake inputs)
         inputs.agenix.nixosModules.default
         inputs.disko.nixosModules.disko                  # declares disko.devices
         inputs.nixos-facter-modules.nixosModules.facter  # declares facter.reportPath
+        ../modules/home-manager.nix                      # per-user config (home-manager)
 
         # This machine and its role (the role imports the shared modules)
         ../hosts/vivobook/hardware.nix         # this machine's values
         ../hosts/vivobook/disk-vivobook.nix    # this machine's disk layout
         ../roles/laptop-station
-        { networking.hostName = "Dustin-Vivobook-Nix"; }
+        { networking.hostName = "Dustin-Vivobook-Nix"; time.timeZone = "America/New_York"; }
       ];
     };
   };

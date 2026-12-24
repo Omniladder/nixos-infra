@@ -21,5 +21,10 @@ in {
       extraGroups = [ "wheel" ];
 #      initialPassword = "changeme";
     };
+
+    # home-manager manages this user's home directory whenever the account
+    # exists. Requires modules/home-manager.nix to be imported too (it
+    # brings in home-manager.nixosModules.home-manager).
+    home-manager.users.omniladder = { };
   };
 }

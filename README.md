@@ -46,9 +46,34 @@ Host names are the flake attributes in `src/flake-parts/machines.nix`.
 
 | Host name | Hardware | Role | Status |
 |-----------|----------|------|--------|
-| `Dustin-Vivobook-Nix` | ASUS Vivobook | `laptop-station` | Configured, not installed yet |
+| `Vivobook` (`networking.hostName = "Dustin-Vivobook-Nix"`) | ASUS Vivobook | `laptop-station` | Partially deployed — drifted, see below |
 
 The fleet table below is the long-term plan; only the Vivobook exists in the repo so far.
+
+### Known Drift on the Vivobook
+
+The running laptop is **not** a clean install of this flake. It was originally bootstrapped from a
+separate, older repo (`configs/bootstrap-config`, the "CatP" flake), and this repo has not yet taken
+over the whole machine:
+
+- **System-level config** (hostname, boot loader, niri/catppuccin features) matches what this repo
+  declares for the `Vivobook` host, so at least some `nixos-rebuild switch` against this flake has
+  likely run.
+- **Home-manager / dotfiles do not match this repo.** This flake declares a `home-manager` input in
+  `flake.nix` but nothing in `src/` actually imports or wires it up — no role or feature sets
+  `home-manager.users.omniladder`. It currently manages zero dotfiles.
+- The dotfiles actually active on disk (`.zshrc`, `.zshenv`, `.p10k.zsh`, `.Xresources`, the running
+  `eww-daemon` widget system) are leftovers from the old bootstrap-config's home-manager setup
+  (`CatP/modules/dev/zsh.nix`, `CatP/modules/dev/tmux.nix`, `CatP/home/omniladder/load_eww.nix`).
+  `.p10k.zsh` on disk is byte-identical to the one in `bootstrap-config`. **eww is not declared
+  anywhere in this repo** but `eww-daemon.service` is running.
+- Practical effect: running `nixos-rebuild switch --flake .#Vivobook` today will **not** remove or
+  replace these leftovers, because this repo doesn't claim that territory yet. Don't assume the
+  machine matches `ARCHITECTURE.md`/`CLAUDE.md` just because a switch succeeded.
+
+**To close the gap**: wire `home-manager.nixosModules.home-manager` into the `laptop-station` role
+and give `omniladder` an explicit home-manager config here (even an empty one), so a future switch
+actually takes ownership of `~` and clears out the bootstrap-era state instead of ignoring it.
 
 ## The Fleet
 

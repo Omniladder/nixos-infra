@@ -4,6 +4,8 @@
 let enabled = lib.elem "omniladder-nvim" config.my.features;
 in {
   config = lib.mkIf enabled {
-    environment.systemPackages = [ pkgs.neovim ];
+    environment.systemPackages = [ pkgs.neovim pkgs.ripgrep ];
+    # Shorthand: "v" opens neovim.
+    environment.shellAliases.v = "nvim";
   };
 }

@@ -1,6 +1,8 @@
 {
   description = "NixOS infrastructure configuration for personal computing fleet";
 
+
+
   inputs = {
     # nixpkgs: the package set and NixOS module system that every host is built from.
     # Pinned to the 26.05 stable channel (no unstable system-wide). Other inputs
