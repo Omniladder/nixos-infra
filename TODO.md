@@ -169,34 +169,38 @@ Need to inventory current Proxmox VMs/containers to size the homelab migration:
 - [~] Repository structure: flake-parts done; import-tree not added (explicit imports used)
 - [~] Dev shell: nixfmt, deploy-rs, agenix present; nixd and tofu missing
 - [~] Formatter and pre-commit hooks: formatter done; no pre-commit hooks
-- [~] Base modules: roles, hosts, modules exist; features/ not created
+- [x] Base modules: roles (laptop-station), hosts (vivobook), features/ all exist
 - [ ] keys.nix with placeholder keys (secrets/secrets.nix exists instead)
 - [x] Initial README and ARCHITECTURE docs
 
-Phase 0 deliverable (`nix flake check` passes) is not yet verified.
+Phase 0 deliverable verified 2026-12-26: `nix flake check ./src` passes.
 
 **Deliverable**: `nix develop` works, `nix flake check` passes, repo has structure
 
 ---
 
 #### Phase 1: Laptop (~8-12 hours)
-- [ ] Workstation role baseline
-- [ ] Home-manager config: zsh, nvim, tmux, git
-- [ ] niri desktop config (migrate from CatP)
-- [ ] Dev feature: Go, Rust, Python toolchains
-- [ ] Admin feature: deploy-rs, agenix access
-- [ ] Hardware abstraction: disko config, NIC renames
-- [ ] Build the config: `nix build .#nixosConfigurations.laptop.config.system.build.toplevel`
-- [ ] Test in VM: `nixos-rebuild build-vm --flake .#laptop`
-- [ ] Deploy to laptop: `nixos-rebuild switch --flake .#laptop`
+- [x] Workstation role baseline (`laptop-station` role)
+- [x] Home-manager config: zsh, nvim, tmux, git (omniladder-zsh, omniladder-nvim, catp-tmux, omniladder-git)
+- [x] niri desktop config (migrated from CatP to sunset-niri theme; see Needs Manual Testing for unverified binds)
+- [ ] Dev feature: Go, Rust, Python toolchains (no `dev` feature exists yet)
+- [ ] Admin feature: deploy-rs, agenix access (devshell has these for flake work; no host-level admin feature)
+- [ ] Notification daemon (mako, gap from the CatP migration — nothing currently shows desktop notifications)
+- [ ] Screen lock + idle management (swaylock + swayidle, gap from the CatP migration — no lock-on-idle, no lock-before-sleep)
+- [ ] Waybar status bar
+- [ ] eww widgets (revisit now that niri/wofi are stable; fix the old CatP bug of running two eww daemons instead of one — see Known Issues)
+- [x] Hardware abstraction: disko config (`disk-vivobook.nix`), facter-based hardware detection; NIC renames not needed yet (single NIC, no router-style multi-NIC host)
+- [x] Build the config: `nix build ./src#nixosConfigurations.Vivobook.config.system.build.toplevel` (verified 2026-12-26)
+- [x] Test in VM: verified 2026-12-26
+- [x] Deploy to laptop: this machine (`Dustin-Vivobook-Nix`) is running NixOS 26.05 from this repo day-to-day
 
-**Deliverable**: Laptop runs from this repo, desktop works, dev tools available
+**Deliverable**: Laptop runs from this repo, desktop works, dev tools available — mostly met; dev toolchains feature still missing
 
 **Fixes from CatP**:
-- [ ] experimental-features in nix.conf, not flake outputs
-- [ ] eww runs one daemon, not two
-- [ ] Language toolchains defined once, not three times
-- [ ] Rebuild alias is generic, not hard-coded to #CatP
+- [x] experimental-features in nix.conf, not flake outputs (set per-system in machines.nix, not a flake-wide setting)
+- [ ] eww runs one daemon, not two (eww not present in current feature set — niri/wofi used instead; re-check if eww is reintroduced)
+- [ ] Language toolchains defined once, not three times (moot until the `dev` feature exists)
+- [x] Rebuild alias is generic, not hard-coded to #CatP (`switch.sh` takes `<host>` as an argument)
 
 ---
 
@@ -398,11 +402,27 @@ To prevent scope creep and keep the project maintainable:
 
 ## Known Issues to Fix (from CatP Repo)
 
-- [ ] Desktop host missing hardware-configuration.nix
-- [ ] eww runs two daemons (should be one)
-- [ ] experimental-features in flake outputs (should be in nix.conf)
-- [ ] Language toolchains listed three times (should be once)
-- [ ] Rebuild alias hard-coded to #CatP (should be generic)
+- [ ] Desktop host missing hardware-configuration.nix (desktop host not started yet; only vivobook exists)
+- [ ] eww runs two daemons (should be one) — moot for now, eww isn't in the current feature set
+- [x] experimental-features in flake outputs (fixed: set per-system in machines.nix, not flake-wide)
+- [ ] Language toolchains listed three times (should be once) — moot until a `dev` feature is created
+- [x] Rebuild alias hard-coded to #CatP (fixed: `switch.sh` takes `<host>` as an argument)
+
+---
+
+## Needs Manual Testing
+
+Things that build fine but haven't been exercised on real hardware yet.
+
+- [ ] Niri leader+P output mirroring bind (`src/features/sunset-niri/theme/sunset-niri.kdl`): spawns
+      `wl-mirror` on a second output and kills it on a second press. Needs a laptop + external
+      monitor to confirm the `niri msg` output-picking logic and that `wl-mirror` actually mirrors
+      correctly. Added 2026-12-25.
+- [ ] Niri leader+Left/Right and leader+Shift+Left/Right (plus their 1:1 H/L mirror)
+      (`src/features/sunset-niri/theme/sunset-niri.kdl`): `focus-column-or-monitor-left/right` and
+      `move-column-left/right-or-to-monitor-left/right` should focus/move within the row, then spill
+      onto the next monitor once there's nowhere left to go. Needs an external monitor to confirm the
+      spill-to-monitor side actually works. Added 2026-12-25.
 
 ---
 
@@ -441,6 +461,11 @@ Things to revisit after the one-month stability gate:
 ## Decision Log
 
 When an open question is resolved, move it here with the decision and rationale.
+
+### 2026-12-25 Laptop running NixOS 26.05 from this repo
+- **Question**: N/A — tracking actual state.
+- **Decision**: `flake.nix` pins `nixpkgs` to `nixos-26.05`, and the laptop (`Dustin-Vivobook-Nix`) is already running NixOS 26.05 built from this flake day-to-day.
+- **Rationale**: n/a. Note: this is newer than the 25.05 stable baseline described in `CLAUDE.md` Core Principle 4 — flag to the user if that's intentional or if `CLAUDE.md` needs updating to match.
 
 ### 2026-12-13 Source of truth: GitHub first, Forgejo later
 - **Question**: GitHub or Forgejo first? (Open Question 1)

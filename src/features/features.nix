@@ -4,6 +4,6 @@
   options.my.features = lib.mkOption {
     type = lib.types.listOf lib.types.str;
     default = [ ];
-    description = "Names of the modules to turn on for this machine, e.g. catp-niri.";
+    description = "Names of the modules to turn on for this machine, e.g. sunset-niri.";
   };
 }

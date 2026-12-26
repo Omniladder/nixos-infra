@@ -2,13 +2,13 @@
 
 Preset package configurations. Each folder here sets up one package the way we
 want it on this fleet: the package, its config files, and the system settings it needs.
-For example, `catp-niri` is the niri desktop with the catp config, and `catp-grub` is
-the GRUB boot loader with the catp theme.
+For example, `sunset-niri` is the niri desktop with a sunset-wallpaper theme, and
+`catp-grub` is the GRUB boot loader with the catp theme.
 
 A feature does nothing until its name is listed in `my.features` in a role:
 
 ```nix
-my.features = [ "catp-grub" "catp-niri" "private-ssh" ];
+my.features = [ "catp-grub" "sunset-niri" "private-ssh" ];
 ```
 
 `features/features.nix` declares `my.features`. Each feature folder has a `default.nix`

@@ -150,6 +150,23 @@
         "type": "github"
       }
     },
+    "nvim-config": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794790086,
+        "narHash": "sha256-mrNts7kqwc+iekgHm05x6pp15Ry26Js9PFvOVapd+7g=",
+        "owner": "Omniladder",
+        "repo": "nvim-config",
+        "rev": "e872b256e3671d697d395b2fdaade62fbe47acce",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Omniladder",
+        "ref": "master",
+        "repo": "nvim-config",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agenix": "agenix",
@@ -158,7 +175,8 @@
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "nixos-facter-modules": "nixos-facter-modules",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "nvim-config": "nvim-config"
       }
     },
     "systems": {

@@ -3,22 +3,24 @@
 # Sets the features in my.features (catp-grub is the boot loader, private-ssh provides
 # the host key agenix needs), the default apps, and autologin. set-default-apps.nix comes first
 # in the imports, then the shared modules.
-{ config, ... }: {
+{ config, pkgs, ... }: {
   imports = [
     ./set-default-apps.nix                     # sets my.default-apps (commands) and imports its schema
     ../../features/features.nix            # declares my.features
     ../../features/catp-grub               # GRUB boot loader + catp theme
-    ../../features/catp-niri              # niri desktop with the catp config
+    ../../features/sunset-niri             # niri desktop, sunset-wallpaper theme
     ../../features/private-ssh            # OpenSSH host key for agenix
-    ../../features/git                    # git version control system
+    ../../features/omniladder-git         # git version control system
     ../../features/catp-firefox    # web browser
-    ../../features/catp-alacritty  # terminal
+    ../../features/catp-alacritty  # terminal (secondary)
     ../../features/omniladder-vscode     # editor (VS Code; unfree, so allowUnfree is set here)
     ../../features/catp-chromium   # web browser (secondary)
-    ../../features/catp-wezterm    # terminal (secondary)
+    ../../features/catp-wezterm    # terminal
+    ../../features/catp-tmux       # terminal multiplexer
     ../../features/catp-yazi       # file explorer (secondary)
     ../../features/omniladder-nvim     # editor (secondary)
-    ../../features/catp-wofi         # app launcher (Super+Space)
+    ../../features/omniladder-zsh      # login shell
+    ../../features/sunset-wofi       # app launcher (Super+Space)
     ../../features/claude-code       # Claude Code CLI (unfree)
     ../../hosts/options.nix               # schema for my.hardware.*
     ../../modules/omniladder.nix          # the omniladder user
@@ -28,20 +30,36 @@
 
   system.stateVersion = "25.05";
 
+  # wl-copy/wl-paste for the Wayland clipboard (niri session); terminal apps
+  # (e.g. Claude Code's TUI) can't paste without it.
+  #
+  # The rest here are raw installs (no feature, just the package) carried over
+  # from the old CatP packages.nix: spotify-player and bluetuith are TUIs,
+  # vesktop is a Discord client, fastfetch is a system-info fetcher.
+  environment.systemPackages = [
+    pkgs.wl-clipboard
+    pkgs.spotify-player
+    pkgs.bluetuith
+    pkgs.vesktop
+    pkgs.fastfetch
+  ];
+
   # Modules turned on by name (see features/features.nix).
   my.features = [
     "catp-grub"
-    "catp-niri"
+    "sunset-niri"
     "private-ssh"
-    "git-omniladder"
+    "omniladder-git"
     "catp-firefox"
     "catp-alacritty"
     "omniladder-vscode"
     "catp-chromium"
     "catp-wezterm"
+    "catp-tmux"
     "catp-yazi"
     "omniladder-nvim"
-    "catp-wofi"
+    "omniladder-zsh"
+    "sunset-wofi"
     "claude-code"
   ];
 
@@ -50,7 +68,6 @@
 
   my.omniladder = {
     enable = true;
-    #passwordFile = config.age.secrets.omniladder-password.path;
   };
 
   my.autologin = {

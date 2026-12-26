@@ -6,9 +6,9 @@ disk, boot, and login are set up the way they are.
 
 ## Hosts
 
-| Host name | Hardware | Role | Status |
-|-----------|----------|------|--------|
-| `Dustin-Vivobook-Nix` | ASUS Vivobook (`hosts/vivobook/`) | `roles/laptop-station/` | Configured, not installed yet |
+| Flake attribute | `networking.hostName` | Hardware | Role | Status |
+|-----------------|------------------------|----------|------|--------|
+| `Vivobook` | `Dustin-Vivobook-Nix` | ASUS Vivobook (`hosts/vivobook/`) | `roles/laptop-station/` | Configured, not installed yet |
 
 The flake lives in `src/`. Every command below runs from there unless it says otherwise:
 
@@ -16,13 +16,18 @@ The flake lives in `src/`. Every command below runs from there unless it says ot
 cd ~/config/src
 ```
 
-The host name is the flake attribute: `nixos-rebuild build-vm --flake .#Dustin-Vivobook-Nix`.
+Use the flake attribute (`Vivobook`), not the hostname, after `--flake .#`:
+`nixos-rebuild build-vm --flake .#Vivobook`.
+
+For day-to-day rebuilds, prefer `../switch.sh Vivobook` (from the repo root) over
+calling `nixos-rebuild switch` directly — it re-pins `nvim-config` to master's
+current tip first, so the editor config stays fresh.
 
 ## 1. Check the config
 
 ```bash
 nix flake check --no-build   # quick: evaluates everything
-nix build .#nixosConfigurations.Dustin-Vivobook-Nix.config.system.build.toplevel --no-link
+nix build .#nixosConfigurations.Vivobook.config.system.build.toplevel --no-link
 ```
 
 `--no-build` skips building derivations, so it's quick but doesn't prove the system closure builds.
@@ -85,7 +90,7 @@ key must be listed in `src/secrets/secrets.nix`. Without this, activation fails.
 ## 4. Try it in a VM first
 
 ```bash
-nixos-rebuild build-vm --flake .#Dustin-Vivobook-Nix
+nixos-rebuild build-vm --flake .#Vivobook
 ./result/bin/run-Dustin-Vivobook-Nix-vm
 ```
 
@@ -101,8 +106,8 @@ add a recovery LUKS passphrase, restore files) is in
 first. Then:
 
 ```bash
-sudo nix run github:nix-community/disko -- --mode disko --flake .#Dustin-Vivobook-Nix
-sudo nixos-install --flake .#Dustin-Vivobook-Nix
+sudo nix run github:nix-community/disko -- --mode disko --flake .#Vivobook
+sudo nixos-install --flake .#Vivobook
 ```
 
 The first command erases the disk and asks for a new LUKS passphrase. Store it in a password

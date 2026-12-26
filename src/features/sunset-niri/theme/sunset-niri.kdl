@@ -19,13 +19,10 @@ input {
             // You can set rules, model, layout, variant and options.
             // For more information, see xkeyboard-config(7).
 
-            // For example:
-            // layout "us,ru"
-            // options "grp:win_space_toggle,compose:ralt,ctrl:nocaps"
-
-            // If this section is empty, niri will fetch xkb settings
-            // from org.freedesktop.locale1. You can control these using
-            // localectl set-x11-keymap.
+            layout "us"
+            // Remaps Caps Lock to the Hyper modifier (Hyper_L), freeing it up as a
+            // dedicated bind modifier instead of a second Ctrl/Escape.
+            options "caps:hyper"
         }
 
         // Enable numlock on startup, omitting this setting disables it.
@@ -136,6 +133,8 @@ layout {
         proportion 0.33333
         proportion 0.5
         proportion 0.66667
+        proportion 1.0
+
 
         // Fixed sets the width in logical pixels exactly.
         // fixed 1920
@@ -145,7 +144,7 @@ layout {
     // preset-window-heights { }
 
     // You can change the default width of the new windows.
-    default-column-width { proportion 0.5; }
+    default-column-width { proportion 0.66667; }
     // If you leave the brackets empty, the windows themselves will decide their initial width.
     // default-column-width {}
 
@@ -174,13 +173,15 @@ layout {
         // - CSS-like notation: "rgb(255, 127, 0)", rgba(), hsl() and a few others.
 
         // Color of the ring on the active monitor.
-        active-color "#00769B"
+        // Sampled from sunset.png's sky glow around the sun.
+        active-color "#E17845"
 
         // Color of the ring on inactive monitors.
         //
         // The focus ring only draws around the active window, so the only place
         // where you can see its inactive-color is on other monitors.
-        inactive-color "#B8A89A"
+        // Sampled from sunset.png's upper sky.
+        inactive-color "#413650"
 
         // You can also use gradients. They take precedence over solid colors.
         // Gradients are rendered the same as CSS linear-gradient(angle, from, to).
@@ -203,10 +204,27 @@ layout {
 
         width 5
 
-        urgent-color "#F38BA8"
-        active-color "89B4FA"
-        inactive-color "#45465A"
+        // Sampled from sunset.png: a warm alert red, the sun-glow peach, and the
+        // mountain ridge's muted mauve.
+        urgent-color "#E2555B"
+        active-color "#DC8562"
+        inactive-color "#8F676C"
 
+    }
+
+    // Highlights where a window will land while you're dragging it with the mouse.
+    insert-hint {
+        // Sun-glow orange at partial opacity, matching the focus ring/border.
+        color "#E1784599"
+    }
+
+    // Vertical tab strip shown on columns in tabbed display mode (@leader@+W).
+    // Falls back to the border/focus-ring colors above if left unset; set here
+    // explicitly so tabs stay in the sunset palette even if those change later.
+    tab-indicator {
+        active-color "#DC8562"
+        inactive-color "#8F676C"
+        urgent-color "#E2555B"
     }
 
     // You can enable drop shadows for windows.
@@ -240,6 +258,22 @@ layout {
     }
 }
 
+// The Overview (@leader@+Shift+O): a zoomed-out view of workspaces and windows.
+// backdrop-color matches sunset.png's foreground treeline (its darkest, most
+// dominant tone, found along the image's edges) so the area around the
+// workspace thumbnails blends with the normal desktop background.
+overview {
+    backdrop-color "#291F3E"
+}
+
+// Places the blurred sunset wallpaper (spawned below, on its own awww-daemon
+// namespace "overview") inside the Overview's backdrop layer, so it only shows up
+// while the Overview is open rather than behind normal desktop use.
+layer-rule {
+    match namespace=r#"^awww-daemonoverview$"#
+    place-within-backdrop true
+}
+
 // Add lines like this to spawn processes at startup.
 // Note that running niri as a session supports xdg-desktop-autostart,
 // which may be more convenient to use.
@@ -252,6 +286,11 @@ layout {
 spawn-at-startup "awww-daemon" "--namespace" "niri"
 spawn-at-startup "awww" "img" "--namespace" "niri" "@wallpaper@" "--transition-type" "none"
 
+// Second instance, own namespace, placed inside the Overview's backdrop by the
+// layer-rule above: a blurred wallpaper that only shows up in the Overview.
+spawn-at-startup "awww-daemon" "--namespace" "overview"
+spawn-at-startup "awww" "img" "--namespace" "overview" "@overviewWallpaper@" "--transition-type" "none"
+
 
 // Lock the screen as soon as the session starts. LUKS guards the disk; this lock screen is the login.
 
@@ -263,17 +302,17 @@ hotkey-overlay {
     skip-at-startup
 }
 
-// Uncomment this line to ask the clients to omit their client-side decorations if possible.
+// Ask clients to omit their client-side decorations if possible.
 // If the client will specifically ask for CSD, the request will be honored.
 // Additionally, clients will be informed that they are tiled, removing some client-side rounded corners.
 // This option will also fix border/focus ring drawing behind some semitransparent windows.
 // After enabling or disabling this, you need to restart the apps for this to take effect.
-// prefer-no-csd
+prefer-no-csd
 
 // You can change the path where screenshots are saved.
 // A ~ at the front will be expanded to the home directory.
 // The path is formatted with strftime(3) to give you the screenshot date and time.
-screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+screenshot-path "~/Pictures/Screenshots/Screenshot_from_%Y-%m-%d_%H-%M-%S.png"
 
 // You can also set this to null to disable saving screenshots to disk.
 // screenshot-path null
@@ -293,14 +332,12 @@ animations {
 // Find more information on the wiki:
 // https://yalter.github.io/niri/Configuration:-Window-Rules
 
-// Work around WezTerm's initial configure bug
-// by setting an empty default-column-width.
 window-rule {
     // This regular expression is intentionally made as specific as possible,
     // since this is the default config, and we want no false positives.
     // You can get away with just app-id="wezterm" if you want.
     match app-id=r#"^org\.wezfurlong\.wezterm$"#
-    default-column-width {}
+    default-column-width { proportion 0.66667; }
 }
 
 // Open the Firefox picture-in-picture player as floating by default.
@@ -332,6 +369,14 @@ window-rule {
 }
 
 binds {
+    // Binds carry a hotkey-overlay-title="..." so they show up in the popup that
+    // @leader@+Slash opens (niri's hardcoded "important hotkeys" list doesn't know
+    // about our custom leader/binds otherwise). The overlay doesn't paginate, so only
+    // a curated subset of the most-used binds is tagged; the rest still work, they
+    // just won't appear in the popup. When a bind is duplicated on more than one key
+    // combo (e.g. arrow keys and vim-style HJKL both doing the same thing), only one
+    // copy needs the title; niri shows the action once either way.
+
     // Binds for the default apps (terminal, browser, launcher, ...) are generated from my.default-apps.
     @defaultBinds@
 
@@ -343,11 +388,10 @@ binds {
     // when running as a winit window.
     //
     // Most actions that you can bind here can also be invoked programmatically with
-    // `niri msg action do-something`. 
+    // `niri msg action do-something`.
 
-    // Mod-Shift-/, which is usually the same as Mod-?,
-    // shows a list of important hotkeys.
-    @leader@+Shift+Slash { show-hotkey-overlay; }
+    // Mod-/ shows a list of important hotkeys.
+    @leader@+Slash hotkey-overlay-title="Show All Hotkeys" { show-hotkey-overlay; }
 
     // Example volume keys mappings for PipeWire & WirePlumber.
     // The allow-when-locked=true property makes them work even when the session is locked.
@@ -364,72 +408,54 @@ binds {
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
     // You can also move the mouse into the top-left hot corner,
     // or do a four-finger swipe up on a touchpad.
-    @leader@+SHIFT+O repeat=false { toggle-overview; }
+    @leader@+SHIFT+O repeat=false hotkey-overlay-title="Toggle Overview" { toggle-overview; }
 
 
 
-    @leader@+C { close-window; }
+    @leader@+C hotkey-overlay-title="Close Window" { close-window; }
 
-    @leader@+Left  { focus-column-left; }
-    @leader@+Down  { focus-window-down; }
-    @leader@+Up    { focus-window-up; }
-    @leader@+Right { focus-column-right; }
-    @leader@+H     { focus-column-left; }
-    @leader@+J     { focus-window-down; }
-    @leader@+K     { focus-window-up; }
-    @leader@+L     { focus-column-right; }
+    @leader@+Left  hotkey-overlay-title="Focus Left (or Monitor)"   { focus-column-or-monitor-left; }
+    @leader@+Down  hotkey-overlay-title="Focus Down (or Workspace)"  { focus-window-or-workspace-down; }
+    @leader@+Up    hotkey-overlay-title="Focus Up (or Workspace)"    { focus-window-or-workspace-up; }
+    @leader@+Right hotkey-overlay-title="Focus Right (or Monitor)"  { focus-column-or-monitor-right; }
 
-    @leader@+Super+Left  { move-column-left; }
-    @leader@+Super+Down  { move-window-down; }
-    @leader@+Super+Up    { move-window-up; }
-    @leader@+Super+Right { move-column-right; }
-    @leader@+Super+H     { move-column-left; }
-    @leader@+Super+J     { move-window-down; }
-    @leader@+Super+K     { move-window-up; }
-    @leader@+Super+L     { move-column-right; }
+    // Left/Right move the column, spilling onto the next monitor once there's nowhere
+    // left to go on this one. Up/Down move the window, spilling onto the next
+    // workspace (workspaces stack vertically, so "down"/"up" means the next row).
+    @leader@+Shift+Left  hotkey-overlay-title="Move Column Left (or to Monitor)"    { move-column-left-or-to-monitor-left; }
+    @leader@+Shift+Down  hotkey-overlay-title="Move Window Down (or to Workspace)"  { move-window-down-or-to-workspace-down; }
+    @leader@+Shift+Up    hotkey-overlay-title="Move Window Up (or to Workspace)"    { move-window-up-or-to-workspace-up; }
+    @leader@+Shift+Right hotkey-overlay-title="Move Column Right (or to Monitor)"   { move-column-right-or-to-monitor-right; }
 
     @leader@+Home { focus-column-first; }
     @leader@+End  { focus-column-last; }
-    @leader@+Super+Home { move-column-to-first; }
-    @leader@+Super+End  { move-column-to-last; }
+    @leader@+Shift+Home { move-column-to-first; }
+    @leader@+Shift+End  { move-column-to-last; }
 
-    @leader@+Shift+Left  { focus-monitor-left; }
-    @leader@+Shift+Down  { focus-monitor-down; }
-    @leader@+Shift+Up    { focus-monitor-up; }
-    @leader@+Shift+Right { focus-monitor-right; }
-    @leader@+Shift+H     { focus-monitor-left; }
-    @leader@+Shift+J     { focus-monitor-down; }
-    @leader@+Shift+K     { focus-monitor-up; }
-    @leader@+Shift+L     { focus-monitor-right; }
-
-    @leader@+Shift+Super+Left  { move-column-to-monitor-left; }
-    @leader@+Shift+Super+Down  { move-column-to-monitor-down; }
-    @leader@+Shift+Super+Up    { move-column-to-monitor-up; }
-    @leader@+Shift+Super+Right { move-column-to-monitor-right; }
-    @leader@+Shift+Super+H     { move-column-to-monitor-left; }
-    @leader@+Shift+Super+J     { move-column-to-monitor-down; }
-    @leader@+Shift+Super+K     { move-column-to-monitor-up; }
-    @leader@+Shift+Super+L     { move-column-to-monitor-right; }
-
-    // Alternatively, there are commands to move just a single window:
-    // @leader@+Shift+Super+Left  { move-window-to-monitor-left; }
-    // ...
-
-    // And you can also move a whole workspace to another monitor:
-    // @leader@+Shift+Super+Left  { move-workspace-to-monitor-left; }
-    // ...
+    // HJKL is a 1:1 vim-style mirror of the arrow binds above: H/J/K/L and
+    // Shift+H/J/K/L do exactly what Left/Down/Up/Right and Shift+Left/Down/Up/Right
+    // do, key for key. No hotkey-overlay-title here -- the arrow binds above already
+    // carry the title, and niri only shows a duplicated action once either way.
+    @leader@+H        { focus-column-or-monitor-left; }
+    @leader@+J        { focus-window-or-workspace-down; }
+    @leader@+K        { focus-window-or-workspace-up; }
+    @leader@+L        { focus-column-or-monitor-right; }
+    @leader@+Shift+H  { move-column-left-or-to-monitor-left; }
+    @leader@+Shift+J  { move-window-down-or-to-workspace-down; }
+    @leader@+Shift+K  { move-window-up-or-to-workspace-up; }
+    @leader@+Shift+L  { move-column-right-or-to-monitor-right; }
 
     @leader@+Page_Down      { focus-workspace-down; }
     @leader@+Page_Up        { focus-workspace-up; }
     @leader@+U              { focus-workspace-down; }
     @leader@+I              { focus-workspace-up; }
-    @leader@+Super+Page_Down { move-column-to-workspace-down; }
-    @leader@+Super+Page_Up   { move-column-to-workspace-up; }
-    @leader@+Super+U         { move-column-to-workspace-down; }
-    @leader@+Super+I         { move-column-to-workspace-up; }
+    @leader@+Ctrl+Page_Down { move-column-to-workspace-down; }
+    @leader@+Ctrl+Page_Up   { move-column-to-workspace-up; }
+    @leader@+Ctrl+U         { move-column-to-workspace-down; }
+    @leader@+Ctrl+I         { move-column-to-workspace-up; }
 
     // Alternatively, there are commands to move just a single window:
-    // @leader@+Super+Page_Down { move-window-to-workspace-down; }
+    // @leader@+Ctrl+Page_Down { move-window-to-workspace-down; }
     // ...
 
     @leader@+Shift+Page_Down { move-workspace-down; }
@@ -445,20 +471,20 @@ binds {
     // You can set a cooldown on any bind, but it's most useful for the wheel.
     @leader@+WheelScrollDown      cooldown-ms=150 { focus-workspace-down; }
     @leader@+WheelScrollUp        cooldown-ms=150 { focus-workspace-up; }
-    @leader@+Super+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
-    @leader@+Super+WheelScrollUp   cooldown-ms=150 { move-column-to-workspace-up; }
+    @leader@+Ctrl+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
+    @leader@+Ctrl+WheelScrollUp   cooldown-ms=150 { move-column-to-workspace-up; }
 
     @leader@+WheelScrollRight      { focus-column-right; }
     @leader@+WheelScrollLeft       { focus-column-left; }
-    @leader@+Super+WheelScrollRight { move-column-right; }
-    @leader@+Super+WheelScrollLeft  { move-column-left; }
+    @leader@+Ctrl+WheelScrollRight { move-column-right; }
+    @leader@+Ctrl+WheelScrollLeft  { move-column-left; }
 
     // Usually scrolling up and down with Shift in applications results in
     // horizontal scrolling; these binds replicate that.
     @leader@+Shift+WheelScrollDown      { focus-column-right; }
     @leader@+Shift+WheelScrollUp        { focus-column-left; }
-    @leader@+Super+Shift+WheelScrollDown { move-column-right; }
-    @leader@+Super+Shift+WheelScrollUp   { move-column-left; }
+    @leader@+Ctrl+Shift+WheelScrollDown { move-column-right; }
+    @leader@+Ctrl+Shift+WheelScrollUp   { move-column-left; }
 
     // Similarly, you can bind touchpad scroll "ticks".
     // Touchpad scrolling is continuous, so for these binds it is split into
@@ -477,18 +503,18 @@ binds {
     //
     // For example, with 2 workspaces + 1 empty, indices 3, 4, 5 and so on
     // will all refer to the 3rd workspace.
-    @leader@+Super+1 { move-column-to-workspace 1; }
-    @leader@+Super+2 { move-column-to-workspace 2; }
-    @leader@+Super+3 { move-column-to-workspace 3; }
-    @leader@+Super+4 { move-column-to-workspace 4; }
-    @leader@+Super+5 { move-column-to-workspace 5; }
-    @leader@+Super+6 { move-column-to-workspace 6; }
-    @leader@+Super+7 { move-column-to-workspace 7; }
-    @leader@+Super+8 { move-column-to-workspace 8; }
-    @leader@+Super+9 { move-column-to-workspace 9; }
+    @leader@+Ctrl+1 { move-column-to-workspace 1; }
+    @leader@+Ctrl+2 { move-column-to-workspace 2; }
+    @leader@+Ctrl+3 { move-column-to-workspace 3; }
+    @leader@+Ctrl+4 { move-column-to-workspace 4; }
+    @leader@+Ctrl+5 { move-column-to-workspace 5; }
+    @leader@+Ctrl+6 { move-column-to-workspace 6; }
+    @leader@+Ctrl+7 { move-column-to-workspace 7; }
+    @leader@+Ctrl+8 { move-column-to-workspace 8; }
+    @leader@+Ctrl+9 { move-column-to-workspace 9; }
 
     // Alternatively, there are commands to move just a single window:
-    // @leader@+Super+1 { move-window-to-workspace 1; }
+    // @leader@+Ctrl+1 { move-window-to-workspace 1; }
 
     // Switches focus between the current and the previous workspace.
     // @leader@+Tab { focus-workspace-previous; }
@@ -504,23 +530,27 @@ binds {
     // Expel the bottom window from the focused column to the right.
     @leader@+Period { expel-window-from-column; }
 
-    @leader@+R { switch-preset-column-width; }
+    @leader@+R hotkey-overlay-title="Cycle Column Width" { switch-preset-column-width; }
     // Cycling through the presets in reverse order is also possible.
     // @leader@+R { switch-preset-column-width-back; }
     @leader@+Shift+R { switch-preset-window-height; }
-    @leader@+Super+R { reset-window-height; }
-    @leader@+F { maximize-column; }
-    @leader@+Shift+F { fullscreen-window; }
+    @leader@+Ctrl+R { reset-window-height; }
+    @leader@+F hotkey-overlay-title="Maximize Column" { maximize-column; }
+    @leader@+Shift+F hotkey-overlay-title="Fullscreen Window" { fullscreen-window; }
+
+    // Fullscreens the window without telling the app it's fullscreen -- it still
+    // renders as a normal window. Useful for apps that misbehave in real fullscreen.
+    @leader@+G { toggle-windowed-fullscreen; }
 
 
     // Expand the focused column to space not taken up by other fully visible columns.
     // Makes the column "fill the rest of the space".
-    @leader@+Super+F { expand-column-to-available-width; }
+    @leader@+Ctrl+F { expand-column-to-available-width; }
 
     @leader@+SHIFT+C { center-column; }
 
     // Center all fully visible columns on screen.
-    @leader@+Super+C { center-visible-columns; }
+    @leader@+Ctrl+C { center-visible-columns; }
 
     // Finer width adjustments.
     // This command can also:
@@ -538,7 +568,7 @@ binds {
     @leader@+Shift+Equal { set-window-height "+10%"; }
 
     // Move the focused window between the floating and the tiling layout.
-    @leader@+V       { toggle-window-floating; }
+    @leader@+V       hotkey-overlay-title="Toggle Floating" { toggle-window-floating; }
     @leader@+Shift+V { switch-focus-between-floating-and-tiling; }
 
     // Toggle tabbed column display mode.
@@ -554,7 +584,7 @@ binds {
     // @leader@+Space       { switch-layout "next"; }
     // @leader@+Shift+Space { switch-layout "prev"; }
 
-    Print { screenshot; }
+    Print hotkey-overlay-title="Screenshot (Area)" { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
 
@@ -566,13 +596,27 @@ binds {
     //
     // The allow-inhibiting=false property can be applied to other binds as well,
     // which ensures niri always processes them, even when an inhibitor is active.
-    @leader@+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+    @leader@+Escape allow-inhibiting=false hotkey-overlay-title="Toggle Keyboard Shortcut Inhibit" { toggle-keyboard-shortcuts-inhibit; }
 
     // The quit action will show a confirmation dialog to avoid accidental exits.
-    @leader@+Shift+E { quit; }
+    @leader@+Shift+E hotkey-overlay-title="Quit niri" { quit; }
     Ctrl+Alt+Delete { quit; }
 
-    // Powers off the monitors. To turn them back on, do any input like
-    // moving the mouse or pressing any other key.
-    @leader@+Shift+P { power-off-monitors; }
+    // Mirrors the focused output onto another connected monitor using wl-mirror.
+    // Pressing again (while a mirror is running) kills it instead of starting a second one.
+    // NOT YET TESTED on real multi-monitor hardware -- see TODO.md "Needs Manual Testing".
+    @leader@+P repeat=false hotkey-overlay-title="Mirror Output to Other Monitor" {
+        spawn-sh r#"
+            pkill -f '^wl-mirror' && exit
+            src=$(niri msg --json focused-output | jq -r .name)
+            dst=$(niri msg --json outputs | jq -r --arg s "$src" 'to_entries[] | select(.key != $s and .value.logical != null) | .key' | head -n1)
+            [ -n "$dst" ] && wl-mirror --fullscreen-output "$dst" "$src"
+        "#
+    }
+
+    // Dynamic casting: lets a screen-sharing app that's already casting switch what
+    // it's sending mid-call, without you having to re-pick it in the share dialog.
+    @leader@+S       hotkey-overlay-title="Share Focused Window" { set-dynamic-cast-window; }
+    @leader@+Shift+S hotkey-overlay-title="Share Focused Monitor" { set-dynamic-cast-monitor; }
+    @leader@+Alt+S   { clear-dynamic-cast-target; }
 }

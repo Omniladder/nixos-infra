@@ -14,14 +14,6 @@ in {
     fileExplorer = slot "Default file explorer.";
     editor = slot "Default editor.";
     appLauncher = slot "Default app launcher (opened to find and start programs).";
-
-    # Fallbacks: used when the default above is not available.
-    secondary = {
-      browser = slot "Secondary web browser.";
-      terminal = slot "Secondary terminal.";
-      fileExplorer = slot "Secondary file explorer.";
-      editor = slot "Secondary editor.";
-    };
   } // lib.genAttrs (map (n: "default${toString n}") (lib.range 0 9))
     (_: slot "Secondary default slot.");
 }

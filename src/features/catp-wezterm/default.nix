@@ -4,6 +4,17 @@
 let enabled = lib.elem "catp-wezterm" config.my.features;
 in {
   config = lib.mkIf enabled {
-    environment.systemPackages = [ pkgs.wezterm ];
+    fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
+
+    home-manager.sharedModules = [{
+      programs.wezterm = {
+        enable = true;
+        settings.font =
+          lib.generators.mkLuaInline ''wezterm.font("JetBrainsMono Nerd Font")'';
+        settings.font_size = 14.0;
+        settings.enable_tab_bar = false;
+        settings.color_scheme = "Catppuccin Mocha";
+      };
+    }];
   };
 }

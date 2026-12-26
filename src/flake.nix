@@ -53,6 +53,15 @@
     nixos-facter-modules = {
       url = "github:numtide/nixos-facter-modules";
     };
+
+    # nvim-config: github:Omniladder/nvim-config, used by features/omniladder-nvim.
+    # Not a flake, just a source tree. Pinned like every other input so evaluation
+    # stays pure; ./switch.sh re-pins it to master's current tip before every switch,
+    # so it's effectively always up to date without needing --impure anywhere.
+    nvim-config = {
+      url = "github:Omniladder/nvim-config/master";
+      flake = false;
+    };
   };
 
   outputs = inputs @ { self, flake-parts, ... }:

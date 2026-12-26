@@ -1,5 +1,5 @@
 # Local development
-hidden/
+.hidden/
 reference_code/
 result
 result-*

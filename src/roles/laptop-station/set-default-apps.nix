@@ -5,15 +5,8 @@
 
   my.default-apps = {
     browser = "firefox";
-    terminal = "alacritty";
+    terminal = "wezterm";
     editor = "code";
     appLauncher = "wofi --show drun";
-
-    secondary = {
-      browser = "chromium";
-      terminal = "wezterm";
-      fileExplorer = "yazi";
-      editor = "nvim";
-    };
   };
 }

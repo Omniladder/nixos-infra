@@ -4,6 +4,14 @@
 let enabled = lib.elem "catp-alacritty" config.my.features;
 in {
   config = lib.mkIf enabled {
-    environment.systemPackages = [ pkgs.alacritty ];
+    fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
+
+    home-manager.sharedModules = [{
+      programs.alacritty = {
+        enable = true;
+        settings.font.normal.family = "JetBrainsMono Nerd Font";
+        settings.font.size = 14.0;
+      };
+    }];
   };
 }
