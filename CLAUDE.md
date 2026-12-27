@@ -48,7 +48,7 @@ GOOD: "Add services.dnsmasq.enable = true; to modules/roles/router.nix, commit, 
 
 ### 2. One Source of Truth
 
-**Rule**: The repository is the only source of changes. Forgejo (or GitHub during initial build) is canonical.
+**Rule**: The repository is the only source of truth: every change, and every definition of a host's config and state, lives in it. Forgejo (or GitHub during initial build) is canonical. State data itself (databases, media, service files) stays in `/srv/state` and backups, not in git; the repo declares where it lives and how it is backed up (see principle 7).
 
 **Implications for you**:
 - Never suggest `nixos-rebuild switch` pointing at a local working directory in production
@@ -69,19 +69,20 @@ GOOD: "Add services.dnsmasq.enable = true; to modules/roles/router.nix, commit, 
 - nixpkgs (required)
 - home-manager (required)
 - flake-parts (required for organization)
-- import-tree (required for auto-discovery)
 - agenix (secrets)
 - deploy-rs (deployments)
-- microvm (optional, for service isolation)
+- disko, nixos-facter-modules, claude-code, nvim-config (current set: see src/flake.nix)
 
 ### 4. Stable by Default
 
-**Rule**: NixOS 25.05 stable channel. Monthly `flake.lock` updates. Release upgrades twice a year.
+**Rule**: Critical systems run the NixOS stable channel. Monthly `flake.lock` updates. Release upgrades twice a year. Not every host has to be stable; workstations may track newer software where a feature needs it.
+
+**Critical systems**: router, homelab, edge (anything that breaks networking, services or access if an update goes wrong).
 
 **Implications for you**:
-- Never suggest switching to unstable channel
-- Individual packages can use unstable via overlays on the laptop only
-- When a user wants bleeding-edge software, create an overlay for that specific package
+- Never suggest moving a critical host to the unstable channel
+- Workstations may use unstable, but prefer a per-package overlay over a fleet-wide channel switch
+- When a user wants bleeding-edge software on a critical host, decline it or create an overlay for that specific package
 
 ### 5. Breakage is Cheap
 
@@ -164,16 +165,16 @@ This repository has comprehensive documentation:
 
 ### Flake-Parts Organization
 
-Hosts are defined in `flake-parts/machines.nix`. The other outputs are flake-parts modules under `flake-parts/`, all loaded from the `imports` list in `flake.nix`:
+Hosts are defined in `src/flake-parts/machines.nix`. The other outputs are flake-parts modules under `src/flake-parts/`, all loaded from the `imports` list in `src/flake.nix`:
 - `devshell.nix` - Defines development environment
 - `formatter.nix` - Defines code formatter (nixfmt)
 - `checks.nix` - Defines tests and lints
 
 **When to edit**:
-- Adding a new host? Edit `flake-parts/machines.nix`
-- Adding a dev tool? Edit `flake-parts/devshell.nix`
-- Adding a test? Edit `flake-parts/checks.nix`
-- Adding a shared system setup (users, etc.)? Add a file to `modules/`
+- Adding a new host? Edit `src/flake-parts/machines.nix`
+- Adding a dev tool? Edit `src/flake-parts/devshell.nix`
+- Adding a test? Edit `src/flake-parts/checks.nix`
+- Adding a shared system setup (users, etc.)? Add a file to `src/modules/`
 - Adding a custom package? Add it under `packages/`
 
 ### Import-Tree Auto-Discovery (planned, not in use)
@@ -335,7 +336,7 @@ my.<feature-name>.enable = true;
 
 **For router changes specifically**:
 - ALWAYS test in a VM first
-- Use the nixosTest in `flake-parts/checks.nix`
+- Use the nixosTest in `src/flake-parts/checks.nix`
 - Have physical access before deploying (in case it breaks)
 - Use `--magic-rollback` and `--confirm-timeout` with deploy-rs
 
@@ -344,9 +345,7 @@ my.<feature-name>.enable = true;
 **Monthly flake.lock update**:
 ```bash
 nix flake update
-git add flake.lock
-git commit -m "Update flake inputs ($(date +%Y-%m))"
-git push
+# Review the diff, then commit flake.lock and push when ready.
 # CI will build and deploy if tests pass
 ```
 
@@ -540,7 +539,7 @@ These are explicitly out of scope (see TODO.md):
 
 ### Writing nixosTests
 
-Tests go in `flake-parts/checks.nix`:
+Tests go in `src/flake-parts/checks.nix`:
 
 ```nix
 {

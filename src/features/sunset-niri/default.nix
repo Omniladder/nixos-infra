@@ -44,6 +44,17 @@ let
       [ leader defaultBinds "${./theme/sunset.png}" "${./theme/sunset-blurred.png}" ]
       (builtins.readFile ./theme/sunset-niri.kdl));
 
+  # Cycles the default audio output to the next connected one (leader+Shift+A).
+  # See theme/audio-cycle-output.sh for the discovery/switching logic itself.
+  # libnotify dropped: notifications are off, so the notify-send call in that
+  # script is commented out too.
+  audioCycleOutput = pkgs.writeShellApplication {
+    name = "audio-cycle-output";
+    # pw-dump and wpctl come from the system PipeWire/WirePlumber install; only jq is bundled here.
+    runtimeInputs = [ pkgs.jq ];
+    text = builtins.readFile ./theme/audio-cycle-output.sh;
+  };
+
   # Matches the cursor { xcursor-theme ... } set in sunset-niri.kdl.
   cursorTheme = pkgs.catppuccin-cursors.mochaDark;
   cursorName = "catppuccin-mocha-dark-cursors";
@@ -53,11 +64,20 @@ in {
     environment.etc."niri/config.kdl".source = kdl;
     # niri runs X11 apps through this helper; without it on PATH niri logs
     # "disabling integration" and X11 apps don't work.
-    # jq and wl-mirror back the leader+P output-mirroring bind in sunset-niri.kdl.
-    environment.systemPackages = [ pkgs.xwayland-satellite pkgs.awww cursorTheme pkgs.jq pkgs.wl-mirror ];
+    # jq and wl-mirror back the leader+P output-mirroring bind.
+    # mako (notification daemon) dropped: notifications are off.
+    environment.systemPackages = [
+      pkgs.xwayland-satellite
+      pkgs.awww
+      cursorTheme
+      pkgs.jq
+      pkgs.wl-mirror
+      audioCycleOutput
+    ];
 
     home-manager.sharedModules = [{
       home.pointerCursor = {
+        enable = true;
         package = cursorTheme;
         name = cursorName;
         size = 24;

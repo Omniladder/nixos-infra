@@ -582,14 +582,12 @@ nix-store --gc
 
 **Long-term fix**:
 
-Enable automatic garbage collection:
-```nix
-nix.gc = {
-  automatic = true;
-  dates = "weekly";
-  options = "--delete-older-than 30d";
-};
-```
+Automatic cleanup is already on for the laptop, from `src/modules/maintenance.nix`:
+- `nix.gc`: weekly, deletes generations older than 30 days
+- `nix.optimise`: weekly, hard-links identical store files
+- `boot.loader.grub.configurationLimit = 20`: caps the boot menu (GRUB, not systemd-boot)
+
+To enable the same on another workstation, import `modules/maintenance.nix` in its role.
 
 Or expand disk (if possible).
 

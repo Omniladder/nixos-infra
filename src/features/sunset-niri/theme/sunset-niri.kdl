@@ -110,6 +110,14 @@ input {
     position x=1280 y=0
 }
 
+// TV: 50" 4K VIZIO over HDMI. At scale 1 everything is tiny from couch
+// distance, so bump it to 2 (logical 1920x1080).
+output "HDMI-A-1" {
+    mode "3840x2160@60.000"
+    scale 2
+    position x=1920 y=0
+}
+
 // Settings that influence how windows are positioned and sized.
 // Find more information on the wiki:
 // https://yalter.github.io/niri/Configuration:-Layout
@@ -290,6 +298,11 @@ spawn-at-startup "awww" "img" "--namespace" "niri" "@wallpaper@" "--transition-t
 // layer-rule above: a blurred wallpaper that only shows up in the Overview.
 spawn-at-startup "awww-daemon" "--namespace" "overview"
 spawn-at-startup "awww" "img" "--namespace" "overview" "@overviewWallpaper@" "--transition-type" "none"
+
+// Notification daemon; audio-cycle-output (leader+Shift+A) uses it to show
+// which output it switched to.
+// Disabled for now -- notifications are off.
+//spawn-at-startup "mako"
 
 
 // Lock the screen as soon as the session starts. LUKS guards the disk; this lock screen is the login.
@@ -612,6 +625,14 @@ binds {
             dst=$(niri msg --json outputs | jq -r --arg s "$src" 'to_entries[] | select(.key != $s and .value.logical != null) | .key' | head -n1)
             [ -n "$dst" ] && wl-mirror --fullscreen-output "$dst" "$src"
         "#
+    }
+
+    // Moves audio to the next output that's connected right now (built-in
+    // speakers/headphone jack, HDMI/DisplayPort, USB, Bluetooth), wrapping
+    // around. See audio-cycle-output.sh (features/sunset-niri) for how it
+    // discovers and switches outputs; it's portable across machines.
+    @leader@+Shift+A repeat=false hotkey-overlay-title="Cycle Audio Output" {
+        spawn "audio-cycle-output";
     }
 
     // Dynamic casting: lets a screen-sharing app that's already casting switch what

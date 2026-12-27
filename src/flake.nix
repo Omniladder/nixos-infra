@@ -5,9 +5,9 @@
 
   inputs = {
     # nixpkgs: the package set and NixOS module system that every host is built from.
-    # Pinned to the 26.05 stable channel (no unstable system-wide). Other inputs
-    # follow this one so the whole fleet shares a single copy of nixpkgs.
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    # Tracks nixos-unstable. Other inputs follow this one so the whole fleet
+    # shares a single copy of nixpkgs.
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     # flake-parts: a small helper that splits flake outputs into modules, which is
     # what lets flake-parts/*.nix each contribute to outputs (checks, devShell, hosts).
@@ -18,9 +18,10 @@
     };
 
     # home-manager: declarative per-user config (dotfiles, user packages, user
-    # services) as NixOS modules. Release branch matches our NixOS release.
+    # services) as NixOS modules. master tracks nixpkgs-unstable, matching
+    # the nixpkgs input above.
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -49,9 +50,20 @@
 
     # nixos-facter-modules: provides the facter.reportPath option that reads
     # a host's facter.json (hardware scan) to set kernel modules and firmware.
-    # nixpkgs 25.05 has no such option, so this input is required.
+    # nixpkgs itself has no facter.reportPath option, so this input is required.
     nixos-facter-modules = {
       url = "github:numtide/nixos-facter-modules";
+    };
+
+    # claude-code-nix: packages Claude Code as a native binary instead of via
+    # nixpkgs. Its own bot polls Anthropic's release channel hourly, so a new
+    # Claude Code release reaches this input (and DISABLE_AUTOUPDATER=1 is set in
+    # the wrapper, since the built-in self-updater can't write to the Nix store
+    # anyway) well before nixpkgs' update bot would pick it up. Used by
+    # features/claude-code.
+    claude-code = {
+      url = "github:sadjow/claude-code-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # nvim-config: github:Omniladder/nvim-config, used by features/omniladder-nvim.

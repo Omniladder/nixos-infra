@@ -183,12 +183,12 @@ Phase 0 deliverable verified 2026-12-26: `nix flake check ./src` passes.
 - [x] Workstation role baseline (`laptop-station` role)
 - [x] Home-manager config: zsh, nvim, tmux, git (omniladder-zsh, omniladder-nvim, catp-tmux, omniladder-git)
 - [x] niri desktop config (migrated from CatP to sunset-niri theme; see Needs Manual Testing for unverified binds)
-- [ ] Dev feature: Go, Rust, Python toolchains (no `dev` feature exists yet)
+- [ ] Dev feature: JavaScript, TypeScript, Go, Rust, C, C++, Python, Java toolchains (no `dev` feature exists yet)
 - [ ] Admin feature: deploy-rs, agenix access (devshell has these for flake work; no host-level admin feature)
 - [ ] Notification daemon (mako, gap from the CatP migration — nothing currently shows desktop notifications)
 - [ ] Screen lock + idle management (swaylock + swayidle, gap from the CatP migration — no lock-on-idle, no lock-before-sleep)
 - [ ] Waybar status bar
-- [ ] eww widgets (revisit now that niri/wofi are stable; fix the old CatP bug of running two eww daemons instead of one — see Known Issues)
+- [ ] eww widgets (back in scope: `catp-eww` feature is staged; fix the old CatP bug of running two eww daemons instead of one — see Known Issues)
 - [x] Hardware abstraction: disko config (`disk-vivobook.nix`), facter-based hardware detection; NIC renames not needed yet (single NIC, no router-style multi-NIC host)
 - [x] Build the config: `nix build ./src#nixosConfigurations.Vivobook.config.system.build.toplevel` (verified 2026-12-26)
 - [x] Test in VM: verified 2026-12-26
@@ -198,8 +198,8 @@ Phase 0 deliverable verified 2026-12-26: `nix flake check ./src` passes.
 
 **Fixes from CatP**:
 - [x] experimental-features in nix.conf, not flake outputs (set per-system in machines.nix, not a flake-wide setting)
-- [ ] eww runs one daemon, not two (eww not present in current feature set — niri/wofi used instead; re-check if eww is reintroduced)
-- [ ] Language toolchains defined once, not three times (moot until the `dev` feature exists)
+- [ ] eww runs one daemon, not two (eww is back in the feature set via `catp-eww`; verify only one daemon starts)
+- [ ] Language toolchains defined once, not three times (applies to the `dev` feature: JavaScript, TypeScript, Go, Rust, C, C++, Python, Java)
 - [x] Rebuild alias is generic, not hard-coded to #CatP (`switch.sh` takes `<host>` as an argument)
 
 ---
@@ -403,9 +403,9 @@ To prevent scope creep and keep the project maintainable:
 ## Known Issues to Fix (from CatP Repo)
 
 - [ ] Desktop host missing hardware-configuration.nix (desktop host not started yet; only vivobook exists)
-- [ ] eww runs two daemons (should be one) — moot for now, eww isn't in the current feature set
+- [ ] eww runs two daemons (should be one). Checked on the laptop: only `eww-widgets.service` is running (one `eww daemon` process from the nix store), and no `eww-daemon.service` unit exists. The README's note that `eww-daemon.service` is running looks stale. Confirm after the next switch and again after a reboot; if two daemons show up, check `systemctl --user list-units 'eww*'` and `pgrep -a eww`.
 - [x] experimental-features in flake outputs (fixed: set per-system in machines.nix, not flake-wide)
-- [ ] Language toolchains listed three times (should be once) — moot until a `dev` feature is created
+- [ ] Language toolchains listed three times (should be once) — applies once the `dev` feature is created
 - [x] Rebuild alias hard-coded to #CatP (fixed: `switch.sh` takes `<host>` as an argument)
 
 ---

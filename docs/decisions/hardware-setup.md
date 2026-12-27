@@ -47,7 +47,8 @@ Shared files are written once. A new machine needs a host folder and one flake e
 | `hosts/options.nix` | Declares the hardware settings that exist (`my.hardware.disk`) and their types. Sets no values. | Me, once | A shared module needs a new hardware fact |
 | `hosts/vivobook/disk-vivobook.nix` | The full disko layout: ESP, LUKS, btrfs subvolumes. Reads `config.my.hardware.disk` for the device. | Me, once | I change how every machine's disk is laid out |
 | `features/catp-grub/` | The GRUB boot menu theme, on when `catp-grub` is in `my.features`. The feature sets the GRUB options too. | Me | I change the boot menu look |
-| `features/catp-niri/` | The niri desktop, on when `catp-niri` is in `my.features`. | Me | I change the desktop |
+| `features/sunset-niri/` | The niri desktop, on when `sunset-niri` is in `my.features`. | Me | I change the desktop |
+| `modules/maintenance.nix` | Weekly GC and store optimise, GRUB boot menu limit, fwupd. | Me | I change how the store or boot menu is kept tidy |
 | `modules/autologin.nix` | Option `my.autologin` (`enable`, `user`, `session`) starts greetd with that session for that user, with no login prompt. Sets no values. | Me, once | Display manager changes |
 | `hosts/_template/hardware.nix` | Commented example of every `my.hardware.*` value, with how to find each one. | Me | A new option is added to `hosts/options.nix` |
 | `hosts/vivobook/hardware.nix` | The Vivobook's values. Today that is the disk ID and the facter report path. | Me | This laptop's hardware or my choices change |
