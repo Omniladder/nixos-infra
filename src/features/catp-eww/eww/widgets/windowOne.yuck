@@ -49,6 +49,7 @@
  "catp-eww brightness")
 
 (defpoll VOLUME :interval "2s"
+ :initial "0"
  "catp-eww volume")
 
 
@@ -58,7 +59,6 @@
 
 (defwidget windowOne []
  (box :class "left-panel-wrapper"
-   :vfill true
    :vexpand true
    :space-evenly false
    :orientation "vertical"
