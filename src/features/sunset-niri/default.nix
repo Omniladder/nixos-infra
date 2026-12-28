@@ -40,8 +40,8 @@ let
 
   kdl = pkgs.writeText "sunset-niri.kdl"
     (builtins.replaceStrings
-      [ "@leader@" "@defaultBinds@" "@wallpaper@" "@overviewWallpaper@" ]
-      [ leader defaultBinds "${./theme/sunset.png}" "${./theme/sunset-blurred.png}" ]
+      [ "@leader@" "@defaultBinds@" "@extraBinds@" "@wallpaper@" "@overviewWallpaper@" ]
+      [ leader defaultBinds config.my.niri.extraBinds "${./theme/sunset.png}" "${./theme/sunset-blurred.png}" ]
       (builtins.readFile ./theme/sunset-niri.kdl));
 
   # Cycles the default audio output to the next connected one (leader+Shift+A).
@@ -59,6 +59,12 @@ let
   cursorTheme = pkgs.catppuccin-cursors.mochaDark;
   cursorName = "catppuccin-mocha-dark-cursors";
 in {
+  options.my.niri.extraBinds = lib.mkOption {
+    type = lib.types.lines;
+    default = "";
+    description = "Extra niri bind lines, placed in the binds block (modules add their keys here, e.g. modules/fkeys.nix).";
+  };
+
   config = lib.mkIf enabled {
     programs.niri.enable = true;
     environment.etc."niri/config.kdl".source = kdl;

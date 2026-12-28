@@ -393,6 +393,9 @@ binds {
     // Binds for the default apps (terminal, browser, launcher, ...) are generated from my.default-apps.
     @defaultBinds@
 
+    // Binds added by modules (modules/fkeys.nix: volume, brightness, media keys).
+    @extraBinds@
+
     // Keys consist of modifiers separated by + signs, followed by an XKB key name
     // in the end. To find an XKB name for a particular key, you may use a program
     // like wev.

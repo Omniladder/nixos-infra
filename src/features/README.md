@@ -15,5 +15,4 @@ my.features = [ "catp-grub" "sunset-niri" "private-ssh" ];
 that checks whether its name is in that list and configures the system if it is.
 Files a feature needs (configs, images, themes) sit in the same folder.
 
-Use `modules/` for anything that isn't a preset package, such as user accounts and
-autologin.
+Use `modules/` for anything that isn't a preset package, such as user accounts.

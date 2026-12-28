@@ -1,7 +1,7 @@
 # laptop-station: the main admin computer.
 #
 # Sets the features in my.features (catp-grub is the boot loader, private-ssh provides
-# the host key agenix needs), the default apps, and autologin. set-default-apps.nix comes first
+# the host key agenix needs), the default apps. set-default-apps.nix comes first
 # in the imports, then the shared modules.
 { config, pkgs, ... }: {
   imports = [
@@ -23,9 +23,10 @@
     ../../features/sunset-wofi       # app launcher (Super+Space)
     ../../features/omniladder-claude  # Claude Code CLI (via claude-code-nix, not nixpkgs) + TUI preference (fullscreen)
     ../../features/catp-eww           # eww desktop widget (stats panel + power buttons)
+    ../../features/catp-sddm          # SDDM login screen + catp theme
     ../../hosts/options.nix               # schema for my.hardware.*
     ../../modules/omniladder.nix          # the omniladder user
-    ../../modules/autologin.nix           # greetd autologin module
+    ../../modules/fkeys.nix               # Fn-row keys: volume, mic, brightness, kbd backlight, media
     ../../modules/networking.nix          # NetworkManager for WiFi
     ../../modules/power-management.nix    # TLP + thermald battery/thermal tuning
     ../../modules/maintenance.nix         # Nix GC, store optimise, boot menu limit, fwupd
@@ -72,24 +73,16 @@
     "sunset-wofi"
     "omniladder-claude"
     "catp-eww"
+    "catp-sddm"
   ];
+
+  my.fkeys.enable = true;
 
   # The omniladder password hash, decrypted by agenix at activation.
   #age.secrets.omniladder-password.file = ../../secrets/omniladder-password.age;
 
   my.omniladder = {
     enable = true;
-  };
-
-  my.autologin = {
-    enable = true;
-    user = "omniladder";
-    session = "niri-session";
-    # After logout, reopen niri instead of a login prompt. Change this later.
-    logout = {
-      command = "niri-session";
-      user = "omniladder";
-    };
   };
 
   # Grant NetworkManager permissions to omniladder
