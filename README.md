@@ -165,20 +165,21 @@ A NixOS router replaces the ISP's consumer router:
 
 0. **Setup** - Repository structure, flake-parts, import-tree, dev shell
 1. **Laptop** - Workstation role, home-manager, niri desktop migration
-2. **Homelab** - Migrate from Proxmox to NixOS, container services
-3. **CI/CD** - Forgejo, deploy-rs, cache, signing, automated updates
+2. **Homelab** - Move data off Proxmox, migrate to NixOS, services (Forgejo, CI runner, cache, media, monitoring), local backups
+3. **CI/CD** - Pipeline on Forgejo, deploy-rs, signing, automated updates
 4. **Router** - Replace Verizon router, VLANs, policy routing
-5. **Security** - agenix secrets, Headscale ACLs, hardening
+5. **Gaming desktop** - Join the fleet: CI deploys with Wake-on-LAN, Steam
+6. **Security** - agenix secrets, Headscale ACLs, hardening
 
 **Stability gate**: Run the core system unchanged for one month.
 
 ### Optional Upgrades (After Gate)
 
-6. **Desktop** - Gaming setup, Windows VM with GPU passthrough
-7. **Edge** - AWS deployment with OpenTofu
-8. **Advanced monitoring** - Full observability stack
-9. **Backup** - Automated backups to S3/B2
-10. **Power** - UPS, JetKVM for out-of-band access
+7. **Windows VM** - On the desktop, with GPU passthrough
+8. **Edge** - AWS deployment with OpenTofu
+9. **Advanced monitoring** - Full observability stack
+10. **Off-site backup** - Automated backups to S3/B2
+11. **Power** - UPS, JetKVM for out-of-band access
 
 ## Maintenance
 

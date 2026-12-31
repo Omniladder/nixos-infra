@@ -462,7 +462,7 @@ users.users.deploy.openssh.authorizedKeys.keys = with keys.deploy; [ forgejo-ci 
 - Operational burden: one more service to maintain
 - Single point of failure: if the homelab dies, deployments stop (mitigated by laptop deploy)
 
-**Middle ground**: Start with GitHub + GitHub Actions as the center. Migrate to Forgejo later once the core fleet is stable.
+**Middle ground**: GitHub is the center until the homelab runs. Forgejo is set up in Phase 2 and becomes canonical in Phase 3.
 
 ## Update Flow
 
@@ -678,7 +678,13 @@ The laptop's SSH and signing keys are already trusted, so this works.
 
 A NixOS router replaces the Verizon consumer router, enabling full control over NAT, firewall, VLANs, and policy routing.
 
+### Router Placement
+
+The router runs as a VM on the homelab for now, and moves to its own computer when one is available. It is a separate flake host with its own role, and only its hardware file (disk, NIC MACs) knows which machine it is on. Until the move, a homelab reboot also interrupts the internet, and the hardware watchdog and dedicated management port below don't apply.
+
 ### Physical Topology
+
+This is the target, with the router on its own computer. For now, the router VM on the homelab takes that place.
 
 ```
 [Internet]
@@ -893,7 +899,7 @@ Services on the homelab run in containers or microVMs depending on trust and exp
 |------|----------|-----------|----------|
 | **NixOS container** | Trusted, internal services | Process isolation, shared kernel | Monitoring, DNS, Home Assistant, Jellyfin |
 | **microVM** (microvm.nix) | Public-facing or untrusted apps | Full VM, separate kernel | Portfolio backend, public APIs |
-| **Full VM** | Non-Linux or PCI passthrough | Complete isolation, UEFI/BIOS | Windows, router (during testing) |
+| **Full VM** | Non-Linux or PCI passthrough | Complete isolation, UEFI/BIOS | Windows, router (until it has its own computer) |
 | **OCI container** | Unpackaged apps | Process isolation, image-based | Prebuilt Docker images |
 
 ### NixOS Containers
@@ -1018,23 +1024,23 @@ my.apps.forgejo = {
 
 ## Storage Strategy
 
-Homelab storage separates OS/Nix (SSD) from data (HDD).
+The homelab keeps the OS and all live data on its main disk. The 2TB HDD holds only backups, so one disk failing can't take both.
 
 ### Disk Layout
 
-**SSD (NVMe, ~500GB-1TB)**:
+**Main disk (SSD)**:
 - `/boot` - 512MB ESP
-- `/` - ext4, rest of disk
-- `/nix/store` - on root partition
-- `/srv/state` - container/service state (databases, configs)
-- VM disk images
+- `/` - ext4, OS and `/nix/store`
+- `/srv` - btrfs, all live data:
+  - `/srv/state` - container/service state (databases, configs)
+  - `/srv/media` - Jellyfin media, large files
+  - `/srv/cache` - attic cache, Steam LANCache
+  - `/srv/repos` - Forgejo repos + LFS
+  - `/srv/sync` - Shared folders
+  - VM disk images
 
-**HDD (2TB, btrfs or ZFS)**:
-- `/srv/media` - Jellyfin media, large files
-- `/srv/cache` - attic cache, Steam LANCache
-- `/srv/repos` - Forgejo repos + LFS
-- `/srv/backups` - Backups of other machines
-- `/srv/sync` - Syncthing shared folders
+**HDD (2TB, btrfs)**:
+- `/srv/backups` - Backups of the homelab's live data and of other machines
 
 ### Why Btrfs or ZFS?
 
@@ -1080,20 +1086,12 @@ Keeps:
 
 ### Mirror for Redundancy
 
-Add a second 2TB drive (~$50-60) as a btrfs RAID1 mirror:
+Optional. Live data and its backup are already on different disks, so a mirror only saves restore time. To mirror the backup HDD with a second 2TB drive (~$50-60):
 
 ```bash
-btrfs device add /dev/disk/by-id/ata-WDC_WD20EZRZ-... /srv
-btrfs balance start -dconvert=raid1 -mconvert=raid1 /srv
+btrfs device add /dev/disk/by-id/ata-WDC_WD20EZRZ-... /srv/backups
+btrfs balance start -dconvert=raid1 -mconvert=raid1 /srv/backups
 ```
-
-Or ZFS mirror:
-
-```bash
-zpool attach tank /dev/disk/by-id/ata-WDC_WD20EZRZ-... /dev/disk/by-id/ata-WDC_WD20EZBX-...
-```
-
-Now a single drive failure doesn't lose data.
 
 ### Health Monitoring
 

@@ -1,0 +1,374 @@
+{
+	"window.density.editorTabHeight": "compact",
+
+	// EDITOR
+	"editor.folding": false,
+	"editor.glyphMargin": false,
+	"editor.smoothScrolling": true,
+	"editor.roundedSelection": true,
+	"editor.cursorSmoothCaretAnimation": "off",
+	"editor.scrollbar.horizontalScrollbarSize": 6,
+	"editor.scrollbar.verticalScrollbarSize": 0,
+	"editor.minimap.enabled": false,
+	"editor.lineNumbers": "relative",
+	"editor.guides.indentation": true,
+	"editor.guides.highlightActiveIndentation": false,
+	"editor.unicodeHighlight.ambiguousCharacters": false,
+	"editor.fontVariations": true,
+	"editor.renderWhitespace": "none",
+	"editor.cursorBlinking": "phase",
+	"editor.cursorStyle": "line-thin",
+	"editor.codeLensFontFamily": "MesloLGS NF",
+	"editor.tabSize": 4,
+	"editor.semanticHighlighting.enabled": "configuredByTheme",
+	"workbench.statusBar.visible": false,
+	"workbench.tree.renderIndentGuides": "none",
+	"workbench.editor.editorActionsLocation": "hidden",
+	"workbench.editor.tabSizing": "fit",
+	"workbench.tips.enabled": false,
+	"workbench.tree.enableStickyScroll": true,
+	"workbench.tree.indent": 20,
+	"workbench.editor.tabSizingFixedMaxWidth": 150,
+	"workbench.colorCustomizations": {
+		"statusBar.foreground": "#00ff00",
+		"statusBarItem.hoverBackground": "#313244",
+		"errorLens.errorBackground": "#e4545410",
+		"errorLens.warningBackground": "#ff942f10",
+		"errorLens.infoBackground": "#00b7e410",
+		"errorLens.errorMessageBackground": "#e4545430",
+		"errorLens.warningMessageBackground": "#ff942f30",
+		"errorLens.infoMessageBackground": "#00b7e430",
+	},
+	"workbench.layoutControl.enabled": false,
+	"workbench.enableExperiments": false,
+	// Classic look; the redesign (rounded, floating panels) is on by default in newer versions
+	"workbench.experimental.modernUI": false,
+
+	// EXPLORER
+	"explorer.decorations.colors": true,
+	"explorer.fileNesting.patterns": {
+		"*.ts": "${capture}.js",
+		"*.js": "${capture}.js.map, ${capture}.min.js, ${capture}.d.ts",
+		"*.jsx": "${capture}.js",
+		"*.tsx": "${capture}.ts",
+		"tsconfig.json": "tsconfig.*.json",
+		"package.json": "package-lock.json, yarn.lock, pnpm-lock.yaml, bun.lockb, bun.lock",
+	},
+	"explorer.confirmDragAndDrop": true,
+	"explorer.confirmPasteNative": false,
+
+	// FILES
+	"files.associations": {
+		".env.jenkins": "dotenv",
+		// "*.tmpl": "shellscript"
+	},
+	"files.enableTrash": false,
+	"files.trimTrailingWhitespace": true,
+	"files.trimFinalNewlines": true,
+	"files.autoSave": "afterDelay",
+
+	// ZEN MODE
+	"zenMode.showTabs": "none",
+
+	// JSON
+	"json.format.keepLines": true,
+	"json.schemaDownload.enable": true,
+	"json.schemaDownload.trustedDomains": {
+		"https://esm.sh": true,
+	},
+
+	// EXTERNAL TERMINAL
+	"terminal.external.osxExec": "Ghostty.app",
+
+	// GITHUB PROTOCOL
+	"github.gitProtocol": "ssh",
+
+	// LANGUAGE SPECIFIC
+	// js
+	"js/ts.updateImportsOnFileMove.enabled": "always",
+	"[javascript]": {
+		"editor.formatOnSave": true,
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+	},
+	"[javascriptreact]": {
+		"editor.formatOnSave": true,
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+	},
+	"[typescript]": {
+		"editor.formatOnSave": true,
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+	},
+
+	// json
+	"[json]": {
+		"editor.formatOnSave": true,
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+		"files.autoSave": "off",
+	},
+	"[jsonc]": {
+		"editor.formatOnSave": true,
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+		"files.autoSave": "off",
+	},
+
+	// html, css, scss
+	"[html]": {
+		"editor.formatOnSave": true,
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+	},
+	"[css]": {
+		"editor.formatOnSave": true,
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+	},
+	"[scss]": {
+		"editor.formatOnSave": true,
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+	},
+
+	// Python
+	"[python]": {
+		"editor.formatOnSave": true,
+		"editor.defaultFormatter": "charliermarsh.ruff",
+		"editor.codeActionsOnSave": {
+			"source.fixAll.ruff": "explicit",
+			"source.organizeImports.ruff": "explicit",
+		},
+	},
+
+	// other
+	"[less]": {
+		"editor.formatOnSave": true,
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+	},
+	"[markdown]": {
+		"editor.formatOnSave": true,
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+	},
+	"[yaml]": {
+		"editor.formatOnSave": true,
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+	},
+	"[vue]": {
+		"editor.formatOnSave": true,
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+	},
+	"[graphql]": {
+		"editor.formatOnSave": true,
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+	},
+
+	/******************************************************
+	 * FONTS                                              *
+	 *----------------------------------------------------*
+	 * Suffix convention (Nerd Fonts):                    *
+	 *   <name>        wide glyphs (default)              *
+	 *   <name> Mono   fixed single-width glyphs          *
+	 *   <name> Propo  proportional glyphs                *
+	 *                                                    *
+	 * Editor / terminal families:                        *
+	 *   FiraCode Nerd Font          ligatures            *
+	 *   Hack Nerd Font                                   *
+	 *   JetBrainsMono Nerd Font     ligatures            *
+	 *   JetBrainsMonoNL Nerd Font   no ligatures         *
+	 *   Maple Mono NF               ligatures            *
+	 *   MesloLGS NF                                      *
+	 *   SauceCodePro Nerd Font                           *
+	 *   VictorMono Nerd Font        ligatures            *
+	 *   Symbols Nerd Font Mono      icons only           *
+	 *                                                    *
+	 * Monaspace (Argon Krypton Neon Radon Xenon):        *
+	 *   Monaspace <style>       no Nerd glyphs           *
+	 *   Monaspace <style> NF    Nerd glyphs              *
+	 ******************************************************
+	 * LIGATURES                                          *
+	 *----------------------------------------------------*
+	 * - true is harmless everywhere; only matters        *
+	 *   for fonts that ship ligatures (see above).       *
+	 * - Monaspace needs stylistic sets enabled too:      *
+	 *     githubnext.github.io/monaspace                 *
+	 * - 'NL' cut has ligatures stripped from the         *
+	 *   font, so the setting is a no-op for it.          *
+	 ******************************************************
+	 * NOTES                                              *
+	 *----------------------------------------------------*
+	 * - Terminal: use any Nerd Font above (every         *
+	 *   family here except base Monaspace qualifies)     *
+	 *   for prompt/powerline/icon glyphs.                *
+	 * - Symbols Nerd Font Mono is glyphs only; use       *
+	 *   it as a fallback, not a primary family.          *
+	 *****************************************************/
+	// "editor.fontFamily": "Maple Mono NF, VictorMono Nerd Font, FiraCode Nerd Font, monaspace, monospace",
+	"editor.fontFamily": "Monaspace Neon",
+	"editor.fontLigatures": true,
+	"editor.fontWeight": "500",
+	"terminal.integrated.fontFamily": "",
+	"terminal.integrated.fontLigatures.enabled": false,
+	"terminal.integrated.fontWeight": "normal",
+	"terminal.integrated.fontWeightBold": "bold",
+	"terminal.integrated.enableNotifications": true,
+
+	// TELEMETRY
+	"telemetry.telemetryLevel": "off",
+	"redhat.telemetry.enabled": false,
+
+	// CATPPUCCIN
+	"catppuccin-icons.hidesExplorerArrows": true,
+	"catppuccin.extraBordersEnabled": true,
+
+	// SECURITY / TRUST
+	"security.workspace.trust.enabled": false,
+
+	// TERMINAL
+	"terminal.integrated.suggest.cdPath": "off",
+	"terminal.integrated.suggest.inlineSuggestion": "off",
+
+	// EXTENSIONS
+
+	// START: Error Lens
+	"errorLens.enabled": true,
+	"errorLens.enabledDiagnosticLevels": ["error", "warning", "info"],
+	"errorLens.messageEnabled": true,
+	"errorLens.messageBackgroundMode": "message",
+	"errorLens.fontStyleItalic": true,
+	"errorLens.margin": "6ch",
+	"errorLens.padding": "0 0.5ch",
+	"errorLens.borderRadius": "3px",
+	"errorLens.messageMaxChars": 120,
+	"errorLens.messageTemplate": "$message ($source)",
+	"errorLens.severityText": ["[ERROR]", "[WARN]", "[INFO]", "[HINT]"],
+	"errorLens.followCursor": "closestProblem",
+	"errorLens.followCursorMore": 2,
+	"errorLens.gutterIconsEnabled": true,
+	"errorLens.gutterIconsFollowCursorOverride": true,
+	"errorLens.gutterIconSet": "circle",
+	"errorLens.gutterIconSize": "70%",
+	"errorLens.delay": 500,
+	"errorLens.delayMode": "debounce",
+	"errorLens.scrollbarHackEnabled": true,
+	"errorLens.removeLinebreaks": true,
+	"errorLens.enableOnDiffView": false,
+	"errorLens.problemRangeDecorationEnabled": true,
+	// END: Error Lens
+
+	// START: Ruff
+	"ruff.enable": true,
+	"ruff.nativeServer": "on",
+	"ruff.importStrategy": "fromEnvironment",
+	"ruff.configurationPreference": "filesystemFirst",
+	"ruff.fixAll": true,
+	"ruff.organizeImports": true,
+	"ruff.codeAction.fixViolation": {
+		"enable": true,
+	},
+	"ruff.codeAction.disableRuleComment": {
+		"enable": true,
+	},
+	"ruff.showSyntaxErrors": true,
+	"ruff.lineLength": 80,
+	// END: Ruff
+
+	// START: Prettier
+	"prettier.enable": true,
+	"prettier.requireConfig": false,
+	"prettier.useEditorConfig": true,
+	"prettier.printWidth": 100,
+	"prettier.tabWidth": 4,
+	"prettier.useTabs": true,
+	"prettier.semi": true,
+	"prettier.singleQuote": false,
+	"prettier.trailingComma": "es5",
+	"prettier.bracketSpacing": true,
+	"prettier.bracketSameLine": false,
+	"prettier.arrowParens": "always",
+	"prettier.endOfLine": "lf",
+	"prettier.proseWrap": "preserve",
+	// END: Prettier
+
+	// START: Python
+	"python.createEnvironment.trigger": "off",
+	"python.experiments.enabled": false,
+	"python.experiments.optOutFrom": ["All"],
+	// Has to be off for ty ls to work
+	"python.languageServer": "None",
+	"python.useEnvironmentsExtension": true,
+
+	// ty language server
+	"ty.completions.autoImport": true,
+	"ty.diagnosticMode": "openFilesOnly",
+	"ty.inlayHints.callArgumentNames": false,
+	"ty.showSyntaxErrors": true,
+	// END: Python
+
+	// Even Better TOML
+	"evenBetterToml.formatter.alignComments": true,
+	"evenBetterToml.formatter.alignEntries": true,
+	"evenBetterToml.formatter.arrayAutoExpand": true,
+	"evenBetterToml.formatter.arrayTrailingComma": true,
+	"evenBetterToml.formatter.compactEntries": true,
+	"evenBetterToml.formatter.reorderArrays": true,
+	"evenBetterToml.formatter.trailingNewline": true,
+	"evenBetterToml.formatter.reorderKeys": true,
+	"evenBetterToml.formatter.reorderInlineTables": true,
+	"evenBetterToml.schema.associations": {
+		"pyproject.toml": "https://json.schemastore.org/pyproject.json",
+	},
+	"evenBetterToml.rules": [],
+
+	// Markdown
+	"markdown.extension.print.theme": "dark",
+	"markdown.extension.toc.levels": "2..6",
+	"markdown.extension.toc.omittedFromToc": {
+		"README.md": ["## Table of Contents", "## ToC"],
+	},
+	"markdownlint.config": {
+		"MD040": false,
+	},
+
+	// Containers (existing VSCode config)
+	"containers.containerClient": "com.microsoft.visualstudio.containers.docker",
+	"containers.orchestratorClient": "com.microsoft.visualstudio.orchestrators.dockercompose",
+
+	// Claude Code
+	// "claudeCode.initialPermissionMode": "acceptEdits",
+	"claudeCode.respectGitIgnore": false,
+	// "claudeCode.selectedModel": "default",
+	// "claudeCode.preferredLocation": "sidebar",
+
+	"window.commandCenter": false,
+	"workbench.activityBar.location": "bottom",
+	"breadcrumbs.enabled": false,
+	"editor.stickyScroll.enabled": true,
+	"workbench.editor.showTabs": "multiple",
+	"workbench.secondarySideBar.defaultVisibility": "hidden",
+	"chat.disableAIFeatures": true,
+	"material-icon-theme.files.color": "#90a4ae",
+	"material-icon-theme.folders.color": "#90a4ae",
+	"material-icon-theme.folders.theme": "specific",
+	"material-icon-theme.rootFolders.color": "#90a4ae",
+	"material-icon-theme.activeIconPack": "react_redux",
+	"material-icon-theme.hidesExplorerArrows": true,
+	"material-icon-theme.saturation": 1,
+	"markdown-preview-enhanced.previewTheme": "one-dark.css",
+	"makefile.configureOnOpen": true,
+	"claudeCode.selectedModel": "opus[1m]",
+	"editor.defaultFormatter": "charliermarsh.ruff",
+
+	// Bracket pair colorization
+	"editor.bracketPairColorization.enabled": true,
+	"editor.guides.bracketPairs": "active",
+	"claudeCode.allowDangerouslySkipPermissions": true,
+	"gitlens.graph.layout": "editor",
+	"workbench.editor.empty.hint": "hidden",
+	"claudeCode.preferredLocation": "panel",
+	"workbench.iconTheme": "material-icon-theme",
+	"workbench.browser.showInTitleBar": false,
+	"workbench.colorTheme": "Bearded Theme feat. Will",
+	"markdown-preview-github-styles.colorTheme": "dark",
+	"markdown-preview-github-styles.lightTheme": "dark_high_contrast",
+	"markdown-preview-github-styles.darkTheme": "dark_high_contrast",
+	"terminal.integrated.fontSize": 15,
+	"gitlens.ai.model": "gitkraken",
+	"gitlens.ai.gitkraken.model": "gemini:gemini-2.5-flash",
+	"editor.lineHeight": 0,
+	"editor.fontSize": 18,
+}

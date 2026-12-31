@@ -19,7 +19,7 @@ This repository manages a personal computing fleet using NixOS:
 - **Laptop** (workstation, niri desktop, development)
 - **Desktop** (workstation, gaming, Windows VM)
 - **Homelab** (server, Forgejo, CI, services)
-- **Router** (network gateway, NAT, firewall, VLANs)
+- **Router** (network gateway, NAT, firewall, VLANs; planned as a VM on the homelab until it has its own computer, so keep machine-specific facts out of its role)
 - **Edge** (AWS EC2, exit node, monitoring)
 - **Installer** (USB/netboot rescue)
 
@@ -124,7 +124,7 @@ systemd.network.links."10-lan" = {
 **Implications for you**:
 - Never put state in `/etc` or the Nix store
 - Service state goes in `/srv/state/<service-name>`
-- Media, databases, logs go on the HDD under `/srv/`
+- All live data (media, databases, logs) goes under `/srv/` on the homelab's main disk. The 2TB HDD (`/srv/backups`) holds only backups
 - Make sure backups cover state, not config (config is already in git)
 
 ## Documentation Structure

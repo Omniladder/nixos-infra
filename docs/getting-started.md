@@ -202,8 +202,11 @@ Goal: Migrate from Proxmox to NixOS.
 
 Prerequisites:
 - Phase 1 complete (laptop is your admin machine)
-- Inventory of current Proxmox services
-- Backups of all data
+- List of current Proxmox services (in TODO.md, open question 7)
+
+Copying all data off Proxmox and testing a restore is the first step of this phase. Don't wipe the
+machine before that. The phase also covers local backups to the 2TB HDD, Forgejo, the CI runner and
+the Nix binary cache.
 
 See [provisioning.md](provisioning.md) for homelab-specific steps.
 
@@ -213,7 +216,7 @@ Goal: Automate builds and deployments.
 
 Prerequisites:
 - Phases 1 and 2 complete
-- Decision made: GitHub or Forgejo first? (See TODO.md)
+- Forgejo, the CI runner and the binary cache running on the homelab (Phase 2)
 
 See [deployment.md](deployment.md) for CI setup.
 
@@ -223,7 +226,7 @@ Goal: Replace ISP router with NixOS router.
 
 Prerequisites:
 - Phases 1-3 complete
-- Router hardware purchased
+- A free network port on the homelab for WAN (the router runs there as a VM until it has its own computer)
 - Physical access to network equipment
 
 **Warning**: This can break internet for your whole network. Test thoroughly in VMs first.
@@ -295,7 +298,7 @@ Don't use this for business-critical systems. It's designed for personal infrast
 **Hardware** (one-time):
 - Router: ~$150-200 (4-port fanless N100 PC)
 - Homelab: ~$300-600 (used mini PC or build your own)
-- Optional: Second HDD for redundancy (~$50-60)
+- Optional: Second HDD to mirror the backups (~$50-60)
 
 **Cloud services** (monthly):
 - Edge box: ~$5/month (AWS t4g.nano)

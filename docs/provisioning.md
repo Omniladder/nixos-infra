@@ -373,7 +373,7 @@ CI wakes the desktop before deploying.
 ### Provisioning the Homelab
 
 Homelab-specific considerations:
-- **Storage**: SSD for OS/Nix, HDD for data
+- **Storage**: Main disk (SSD) for OS and live data, 2TB HDD for backups only
 - **Containers**: NixOS containers for services
 - **Networking**: Static IP on `lab` subnet
 - **Forgejo**: Source of truth, self-updates via timer
@@ -381,7 +381,8 @@ Homelab-specific considerations:
 **Disk layout**:
 - `/boot`: 512MB ESP
 - `/`: Ext4 on SSD (OS and Nix store)
-- `/srv`: Btrfs on HDD (state, media, backups)
+- `/srv`: Btrfs on SSD (state, media, repos, cache)
+- `/srv/backups`: Btrfs on the 2TB HDD (backups only)
 
 **Update method**: Timer-based
 
@@ -400,7 +401,7 @@ systemd.timers.system-update = {
 **WARNING**: This can break internet for your whole network. Test in a VM first.
 
 Router-specific considerations:
-- **Hardware**: 4-port fanless N100 or 2-port + managed switch
+- **Hardware**: VM on the homelab for now; later a 4-port fanless N100 or 2-port + managed switch. The steps below are for the separate computer; see TODO.md Phase 4 for the VM.
 - **WAN MAC cloning**: Clone Verizon router's MAC
 - **Safety**: Dedicated management port, hardware watchdog, Tailscale SSH
 - **Testing**: Extensive VM testing before physical deployment

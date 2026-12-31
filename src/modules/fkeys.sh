@@ -14,6 +14,6 @@ case "${1:-}" in
   media-play)    playerctl play-pause ;;
   media-next)    playerctl next ;;
   media-prev)    playerctl previous ;;
-  media-stop)    playerctl stop ;;
+  media-stop)    playekrctl stop ;;
   *) echo "fkeys: unknown action '${1:-}'" >&2; exit 2 ;;
 esac

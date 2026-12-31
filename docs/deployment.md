@@ -59,7 +59,7 @@ Developer ──▶ Git push ──▶ Forgejo (homelab) ──▶ Forgejo Actio
                                                    └─ Deploy
 ```
 
-**Recommendation**: Start with GitHub Actions (Phase 3), migrate to Forgejo later (Post-stability).
+**Recommendation**: Option B. Forgejo and its runner are set up in Phase 2, and the pipeline is built on them in Phase 3. GitHub stays the source of truth until then.
 
 ### GitHub Actions Setup
 
