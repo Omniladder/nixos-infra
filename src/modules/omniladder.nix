@@ -13,7 +13,6 @@ in {
     users.users.omniladder = {
       isNormalUser = true;
       extraGroups = [ "wheel" ];
-#      initialPassword = "changeme";
     };
 
     # home-manager manages this user's home directory whenever the account

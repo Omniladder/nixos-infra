@@ -18,9 +18,13 @@ in {
         wayland.enable = true;
         # Theme directory name from the catppuccin-sddm package (see its share/sddm/themes).
         theme = "catppuccin-mocha-mauve";
-        extraPackages = [ catppuccin-sddm ];
       };
       defaultSession = "niri";
     };
+
+    # SDDM's ThemeDir is /run/current-system/sw/share/sddm/themes. The sddm module's
+    # extraPackages only feed the wrapper's build inputs (Qt plugins/QML), so the theme
+    # must be installed as a system package to appear in that directory.
+    environment.systemPackages = [ catppuccin-sddm ];
   };
 }

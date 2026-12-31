@@ -288,7 +288,7 @@ set_volume() {
 # ----------------------------
 
 case "${1:-}" in
-  time) date +%H:%M:%S ;;
+  time) date '+%-I:%M:%S %p' ;;
   date) date '+%A, %B %d' ;;
   battery) battery ;;
   cpu) cpu ;;
@@ -304,12 +304,7 @@ case "${1:-}" in
   volume) volume_get ;;
   set-brightness) set_brightness "${2:-}" ;;
   set-volume) set_volume "${2:-}" ;;
-  lock)
-    # Uses swaylock only if it is already installed; otherwise do nothing.
-    if command -v swaylock > /dev/null 2>&1; then
-      exec swaylock -f
-    fi
-    ;;
+  lock) exec swaylock -f ;;
   logout) loginctl kill-user "$(id -un)" ;;
   reboot) systemctl reboot ;;
   shutdown) systemctl poweroff ;;

@@ -23,6 +23,8 @@ in {
         syntaxHighlighting.enable = true;
         enableCompletion = true;
 
+        shellAliases.config = "cd $HOME/nixos-infra";
+
         history = {
           size = 10000;
           save = 10000;

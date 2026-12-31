@@ -185,10 +185,10 @@ Phase 0 deliverable verified 2026-12-26: `nix flake check ./src` passes.
 - [x] niri desktop config (migrated from CatP to sunset-niri theme; see Needs Manual Testing for unverified binds)
 - [ ] Dev feature: JavaScript, TypeScript, Go, Rust, C, C++, Python, Java toolchains (no `dev` feature exists yet)
 - [ ] Admin feature: deploy-rs, agenix access (devshell has these for flake work; no host-level admin feature)
-- [ ] Notification daemon (mako, gap from the CatP migration — nothing currently shows desktop notifications)
-- [ ] Screen lock + idle management (swaylock + swayidle, gap from the CatP migration — no lock-on-idle, no lock-before-sleep)
-- [ ] Waybar status bar
-- [ ] eww widgets (back in scope: `catp-eww` feature is staged; fix the old CatP bug of running two eww daemons instead of one — see Known Issues)
+- [x] Notification daemon: dropped on purpose (mako removed from `sunset-niri`; notifications are off). See Decision Log 2026-12-31.
+- [x] Screen lock + idle management (sunset-hyprlock lock screen, sway-idle: idle lock, display off, lock before suspend). Verified on hardware 2026-12-31.
+- [x] Waybar status bar (`catp-waybar`). Verified on hardware 2026-12-31.
+- [x] eww widgets (`catp-eww`; runs one daemon, see Known Issues). Verified on hardware 2026-12-31.
 - [x] Hardware abstraction: disko config (`disk-vivobook.nix`), facter-based hardware detection; NIC renames not needed yet (single NIC, no router-style multi-NIC host)
 - [x] Build the config: `nix build ./src#nixosConfigurations.Vivobook.config.system.build.toplevel` (verified 2026-12-26)
 - [x] Test in VM: verified 2026-12-26
@@ -198,7 +198,7 @@ Phase 0 deliverable verified 2026-12-26: `nix flake check ./src` passes.
 
 **Fixes from CatP**:
 - [x] experimental-features in nix.conf, not flake outputs (set per-system in machines.nix, not a flake-wide setting)
-- [ ] eww runs one daemon, not two (eww is back in the feature set via `catp-eww`; verify only one daemon starts)
+- [x] eww runs one daemon, not two (eww is back in the feature set via `catp-eww`; verified on hardware 2026-12-31)
 - [ ] Language toolchains defined once, not three times (applies to the `dev` feature: JavaScript, TypeScript, Go, Rust, C, C++, Python, Java)
 - [x] Rebuild alias is generic, not hard-coded to #CatP (`switch.sh` takes `<host>` as an argument)
 
@@ -403,7 +403,7 @@ To prevent scope creep and keep the project maintainable:
 ## Known Issues to Fix (from CatP Repo)
 
 - [ ] Desktop host missing hardware-configuration.nix (desktop host not started yet; only vivobook exists)
-- [ ] eww runs two daemons (should be one). Checked on the laptop: only `eww-widgets.service` is running (one `eww daemon` process from the nix store), and no `eww-daemon.service` unit exists. The README's note that `eww-daemon.service` is running looks stale. Confirm after the next switch and again after a reboot; if two daemons show up, check `systemctl --user list-units 'eww*'` and `pgrep -a eww`.
+- [x] eww runs two daemons (should be one). Fixed: only `eww-widgets.service` runs (one `eww daemon` from the nix store), and no `eww-daemon.service` unit exists. Verified on hardware 2026-12-31. The README's note that `eww-daemon.service` is running was stale and is corrected.
 - [x] experimental-features in flake outputs (fixed: set per-system in machines.nix, not flake-wide)
 - [ ] Language toolchains listed three times (should be once) — applies once the `dev` feature is created
 - [x] Rebuild alias hard-coded to #CatP (fixed: `switch.sh` takes `<host>` as an argument)
@@ -414,15 +414,14 @@ To prevent scope creep and keep the project maintainable:
 
 Things that build fine but haven't been exercised on real hardware yet.
 
-- [ ] Niri leader+P output mirroring bind (`src/features/sunset-niri/theme/sunset-niri.kdl`): spawns
-      `wl-mirror` on a second output and kills it on a second press. Needs a laptop + external
-      monitor to confirm the `niri msg` output-picking logic and that `wl-mirror` actually mirrors
-      correctly. Added 2026-12-25.
-- [ ] Niri leader+Left/Right and leader+Shift+Left/Right (plus their 1:1 H/L mirror)
+- [x] Niri leader+P output mirroring bind (`src/features/sunset-niri/theme/sunset-niri.kdl`): spawns
+      `wl-mirror` on a second output and kills it on a second press. Verified on hardware with an
+      external monitor 2026-12-31. Added 2026-12-25.
+- [x] Niri leader+Left/Right and leader+Shift+Left/Right (plus their 1:1 H/L mirror)
       (`src/features/sunset-niri/theme/sunset-niri.kdl`): `focus-column-or-monitor-left/right` and
       `move-column-left/right-or-to-monitor-left/right` should focus/move within the row, then spill
-      onto the next monitor once there's nowhere left to go. Needs an external monitor to confirm the
-      spill-to-monitor side actually works. Added 2026-12-25.
+      onto the next monitor once there's nowhere left to go. Verified on hardware with an external
+      monitor 2026-12-31. Added 2026-12-25.
 
 ---
 
@@ -462,20 +461,20 @@ Things to revisit after the one-month stability gate:
 
 When an open question is resolved, move it here with the decision and rationale.
 
-### 2026-12-25 Laptop running NixOS 26.05 from this repo
+### 2026-12-31 Laptop tracks nixos-unstable; notifications dropped
+- **Question**: Which nixpkgs channel does the laptop use, and does it need a notification daemon?
+- **Decision**: `flake.nix` pins `nixpkgs` to `nixos-unstable` (HEAD and working tree agree). The laptop is a workstation, so Core Principle 4 allows unstable here. Critical hosts (router, homelab, edge) must stay on stable when they exist. `system.stateVersion` stays at 25.05 (it does not track the channel). mako is removed from `sunset-niri`; notifications are off.
+- **Rationale**: The earlier entry (2025-12-25) said the flake pinned `nixos-26.05`. That was wrong: the flake has never pinned 26.05. The laptop was running the unstable build. Notifications are off by choice; add a daemon later if they are missed.
+
+### 2026-12-25 Laptop running NixOS from this repo
 - **Question**: N/A — tracking actual state.
-- **Decision**: `flake.nix` pins `nixpkgs` to `nixos-26.05`, and the laptop (`Dustin-Vivobook-Nix`) is already running NixOS 26.05 built from this flake day-to-day.
-- **Rationale**: n/a. Note: this is newer than the 25.05 stable baseline described in `CLAUDE.md` Core Principle 4 — flag to the user if that's intentional or if `CLAUDE.md` needs updating to match.
+- **Decision**: The laptop (`Dustin-Vivobook-Nix`) runs NixOS built from this flake day-to-day.
+- **Rationale**: Superseded on the channel question by the 2026-12-31 entry above.
 
 ### 2026-12-13 Source of truth: GitHub first, Forgejo later
 - **Question**: GitHub or Forgejo first? (Open Question 1)
 - **Decision**: GitHub + GitHub Actions now. Move to Forgejo in Phase 3.
 - **Rationale**: Forgejo needs the homelab running first (Phase 2), and the laptop is the first machine. Keeping CI identical makes the later move a URL change.
-
-### [Date] Example Decision
-- **Question**: Should we use X or Y?
-- **Decision**: Chose X
-- **Rationale**: X was simpler and met 90% of needs. Y can be added later if needed.
 
 ---
 

@@ -21,12 +21,19 @@
     ../../features/omniladder-nvim     # editor (secondary)
     ../../features/omniladder-zsh      # login shell
     ../../features/sunset-wofi       # app launcher (Super+Space)
+    ../../features/sunset-hyprlock   # lock screen (hyprlock) in the sunset theme
+    ../../features/catp-wlogout    # logout/power screen (wlogout) in the catp theme; opened by the waybar power button
+    ../../features/sway-idle         # idle lock, display off, suspend (lock = default screenLock)
     ../../features/omniladder-claude  # Claude Code CLI (via claude-code-nix, not nixpkgs) + TUI preference (fullscreen)
     ../../features/catp-eww           # eww desktop widget (stats panel + power buttons)
+    ../../features/catp-waybar        # top bar (launcher, workspaces, clock, volume, brightness, network, battery)
     ../../features/catp-sddm          # SDDM login screen + catp theme
+    ../../features/displaylink        # DisplayLink USB display driver (needs the zip in the store; see the feature)
+    ../../features/omniladder-nirimon # nirimon niri monitor layout TUI, personal (omniladder user only)
     ../../hosts/options.nix               # schema for my.hardware.*
     ../../modules/omniladder.nix          # the omniladder user
     ../../modules/fkeys.nix               # Fn-row keys: volume, mic, brightness, kbd backlight, media
+    ../../modules/hyper-keys.nix          # Hyper (Caps Lock) J/K + arrows as Page Down / Page Up
     ../../modules/networking.nix          # NetworkManager for WiFi
     ../../modules/power-management.nix    # TLP + thermald battery/thermal tuning
     ../../modules/maintenance.nix         # Nix GC, store optimise, boot menu limit, fwupd
@@ -55,6 +62,10 @@
     pkgs.wireplumber      # wpctl
   ];
 
+  # `switch` rebuilds this laptop from the local checkout (see switch.sh). Run with bash,
+  # not sh: the script uses bash-only options (pipefail) and fails under dash.
+  environment.shellAliases.switch = "bash $HOME/nixos-infra/switch.sh Vivobook";
+
   # Modules turned on by name (see features/features.nix).
   my.features = [
     "catp-grub"
@@ -71,12 +82,27 @@
     "omniladder-nvim"
     "omniladder-zsh"
     "sunset-wofi"
+    "sunset-hyprlock"
+    "catp-wlogout"
+    "sway-idle"
     "omniladder-claude"
     "catp-eww"
+    "catp-waybar"
     "catp-sddm"
+    "displaylink"
+    "omniladder-nirimon"
   ];
 
   my.fkeys.enable = true;
+  my.hyperKeys.enable = true;
+
+  # Idle handling (features/sway-idle): lock with the same command as Super+\, and turn the
+  # displays off with niri after 10 minutes idle.
+  my.sway-idle.lockCommand = config.my.default-apps.screenLock;
+  my.sway-idle.displayOffCommand = "niri msg action power-off-monitors";
+
+  # The waybar power button opens the power menu (features/catp-wlogout).
+  my.catp-waybar.powerCommand = config.my.default-apps.powerMenu;
 
   # The omniladder password hash, decrypted by agenix at activation.
   #age.secrets.omniladder-password.file = ../../secrets/omniladder-password.age;

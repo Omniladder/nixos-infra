@@ -5,8 +5,9 @@
 #
 # Every poll and button calls one helper, catp-eww (./catp-eww.sh). The helper is
 # built with its own runtime tools, so nothing depends on what the host happens
-# to install. The NixOS-level bits the widget needs (swaylock's PAM service, the
-# brightnessctl udev rule, the Nerd Font for the icons) are set here too.
+# to install. The NixOS-level bits the widget needs (the brightnessctl udev rule,
+# the Nerd Font for the icons, swaylock's PAM service) are set here too. The lock
+# button runs swaylock, and features/sway-idle uses the same command for idle locking.
 { config, lib, pkgs, ... }:
 let
   enabled = lib.elem "catp-eww" config.my.features;
@@ -22,6 +23,7 @@ let
       systemd # systemctl, loginctl
       brightnessctl
       wireplumber # wpctl
+      swaylock
     ];
     text = builtins.readFile ./catp-eww.sh;
   };
@@ -46,6 +48,10 @@ in {
   config = lib.mkIf enabled {
     # Icons are Nerd Font glyphs, and the config uses "JetBrainsMono Nerd Font".
     fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono pkgs.font-awesome ];
+
+    # The lock button (catp-eww lock) runs swaylock, and swaylock checks the login
+    # password through this PAM service. NixOS only creates it for sway and river.
+    security.pam.services.swaylock = { };
 
     # brightnessctl's udev rule hands the backlight to the "video" group, so the
     # widget can change brightness without root. The user must be in that group

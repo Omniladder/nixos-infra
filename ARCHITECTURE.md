@@ -46,7 +46,7 @@ Off-the-shelf tools over custom scripts. About five flake inputs, not twenty.
 
 ### 4. Stable by Default
 
-NixOS stable channel (currently 25.05), with a monthly `flake.lock` update and a release upgrade twice a year.
+NixOS stable channel for critical hosts (router, homelab, edge), with a monthly `flake.lock` update and a release upgrade twice a year. Workstations may track `nixos-unstable`; the laptop currently does (see TODO.md Decision Log 2026-12-31). `system.stateVersion` stays at the release the host was installed with (25.05) and does not change with the channel.
 
 **Rationale**: Stability over bleeding-edge features. This is a production fleet, not a testing ground.
 

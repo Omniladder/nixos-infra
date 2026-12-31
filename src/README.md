@@ -61,7 +61,7 @@ Each directory has a README explaining its purpose.
 ## Flake Inputs
 
 Current inputs (5 total - following the "smallest platform" principle):
-- **nixpkgs**: `nixos-unstable` in the working tree (the laptop runs this). `HEAD` still pins `nixos-26.05`; see TODO.md before committing.
+- **nixpkgs**: `nixos-unstable` (HEAD and working tree). The laptop is a workstation, so unstable is allowed; critical hosts must stay on stable. See TODO.md Decision Log 2026-12-31.
 - **flake-parts**: Flake organization framework
 - **home-manager**: User environment management
 - **agenix**: Secrets management

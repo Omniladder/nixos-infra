@@ -14,6 +14,8 @@ in {
     fileExplorer = slot "Default file explorer.";
     editor = slot "Default editor.";
     appLauncher = slot "Default app launcher (opened to find and start programs).";
+    screenLock = slot "Command that locks the screen.";
+    powerMenu = slot "Command that opens the power menu (lock, logout, suspend, reboot, shutdown).";
   } // lib.genAttrs (map (n: "default${toString n}") (lib.range 0 9))
     (_: slot "Secondary default slot.");
 }

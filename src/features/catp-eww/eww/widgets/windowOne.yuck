@@ -351,8 +351,9 @@
    (box :class "power-actions-container"
     :orientation "horizontal"
     :halign "center"
+    :valign "center"
     :spacing 50
-    :vexpand false
+    :vexpand true
     (button :class "power-button"
      :onclick "catp-eww shutdown"
      (label :text "" :class "power-button-icon"))

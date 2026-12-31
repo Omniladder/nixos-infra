@@ -1,0 +1,175 @@
+/* catp-waybar: Catppuccin Mocha, fully opaque. Same palette as catp-eww, with the accents
+   softened a little so the bar stays calm. Modules are rounded pills on the bar background. */
+
+@define-color base #1e1e2e;
+@define-color mantle #181825;
+@define-color surface0 #313244;
+@define-color surface1 #45475a;
+@define-color text #cdd6f4;
+@define-color subtext #a6adc8;
+@define-color overlay #6c7086;
+@define-color blue #89b4fa;
+@define-color lavender #b4befe;
+@define-color mauve #cba6f7;
+@define-color green #a6e3a1;
+@define-color yellow #f9e2af;
+@define-color peach #fab387;
+@define-color red #f38ba8;
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 14px;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+window#waybar {
+  background-color: @base;
+  color: @text;
+  border-bottom: 2px solid @surface0;
+}
+
+/* Every module is a pill. */
+#custom-launcher,
+#custom-output,
+#niri\/workspaces,
+#clock,
+#bluetooth,
+#network,
+#custom-brightness,
+#custom-volume,
+#battery,
+#custom-power {
+  background-color: @surface0;
+  color: @text;
+  border-radius: 12px;
+  margin: 6px 4px;
+  padding: 0 14px;
+}
+
+/* Launcher: the NixOS mark on a blue pill, the bar's start button. */
+#custom-launcher {
+  background-color: @blue;
+  color: @base;
+  font-size: 17px;
+  padding: 0 18px;
+  margin-left: 8px;
+}
+
+#custom-launcher:hover {
+  background-color: @lavender;
+}
+
+/* Current output: a quiet label, colored like the monitor it names. */
+#custom-output {
+  color: @subtext;
+  padding: 0 12px;
+}
+
+/* Workspaces: a pill of numbered buttons, the focused one filled. */
+#niri\/workspaces {
+  padding: 0 4px;
+}
+
+#niri\/workspaces button {
+  color: @subtext;
+  background-color: transparent;
+  border-radius: 8px;
+  margin: 4px 2px;
+  padding: 0 10px;
+  min-width: 18px;
+}
+
+#niri\/workspaces button:hover {
+  background-color: @surface1;
+  color: @text;
+  box-shadow: none;
+}
+
+#niri\/workspaces button.active {
+  background-color: @mauve;
+  color: @base;
+  font-weight: bold;
+}
+
+#clock {
+  background-color: @surface1;
+  color: @text;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 0 22px;
+}
+
+/* Level bars: the bar cells carry the color, so the text reads as one control. */
+#custom-volume,
+#custom-brightness {
+  color: @lavender;
+  font-family: "JetBrainsMono Nerd Font";
+  padding: 0 12px;
+}
+
+#custom-volume.muted {
+  color: @overlay;
+}
+
+#custom-brightness.unavailable,
+#custom-volume.unavailable,
+#custom-output.unavailable {
+  color: @overlay;
+}
+
+#network {
+  color: @blue;
+}
+
+#network.disconnected {
+  color: @overlay;
+}
+
+#bluetooth {
+  color: @subtext;
+}
+
+#bluetooth.connected {
+  color: @blue;
+}
+
+#bluetooth.off,
+#bluetooth.disabled {
+  color: @overlay;
+}
+
+/* Battery: green while charging, yellow at 30%, red at 15% (states in default.nix). */
+#battery {
+  color: @text;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: @green;
+}
+
+#battery.warning:not(.charging) {
+  color: @yellow;
+}
+
+#battery.critical:not(.charging) {
+  background-color: @red;
+  color: @base;
+}
+
+/* Power: a peach pill that turns red on hover. */
+#custom-power {
+  background-color: @surface1;
+  color: @peach;
+  font-size: 15px;
+  padding: 0 16px;
+  margin-right: 8px;
+}
+
+#custom-power:hover {
+  background-color: @red;
+  color: @base;
+}
