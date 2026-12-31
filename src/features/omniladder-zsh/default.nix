@@ -24,6 +24,9 @@ in {
         enableCompletion = true;
 
         shellAliases.config = "cd $HOME/nixos-infra";
+        # Reloads the shell config, e.g. after a switch. A new default shell instead of "source ~/.zshrc", because
+        # most aliases live in /etc/zshrc, which only loads once per shell.
+        shellAliases.refresh = "exec $SHELL";
 
         history = {
           size = 10000;

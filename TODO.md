@@ -167,8 +167,8 @@ Items from a review of the laptop. Each has a recommended decision; none is buil
 decision as made by changing "Recommended" to "Decided" and noting it in the Decision Log.
 
 **Fixes first**
-- [ ] **Polkit agent.** No agent runs, so graphical apps cannot ask for a password.
-  Recommended: run `polkit-gnome` as a user systemd service from `sunset-niri`.
+- [x] **Polkit agent.** Decided 2026-12-31: Soteria (`security.soteria`), set in the `laptop-station` role.
+  Shows the password window when a graphical app asks for admin rights.
 - [ ] **Eww red screen.** Lock button goes red and needs a power-button hold; other lock paths work.
   Current fix (untested): `screenLock` wrapper in `set-default-apps.nix` starts hyprlock with
   `setsid -f`, and all lock paths use it. Recheck: click the eww lock button and read
@@ -178,17 +178,19 @@ decision as made by changing "Recommended" to "Decided" and noting it in the Dec
 - [ ] **`omniladder-dev` feature.** Recommended: build it as proposed: direnv + nix-direnv, nix-ld,
   podman with `dockerCompat`, gcc, tree-sitter, gh, lazygit, fd, just, nixd. This also closes the
   Phase 1 "Dev feature" item. Language toolchains stay out until a week of use shows what is needed.
-- [ ] **Neovim edit loop.** Recommended: `mkOutOfStoreSymlink` to a local checkout, laptop only
-  (same pattern as nirimon). Edits apply on nvim restart with no commit or switch.
+- [x] **Neovim edit loop.** Decided 2026-12-31: `~/.config/nvim` links to `~/configs/nvim-config`
+  with `mkOutOfStoreSymlink` (same pattern as nirimon). Edits apply on nvim restart with no commit
+  or switch. The `nvim-config` flake input is gone, so the config is no longer pinned.
 - [ ] **Treesitter.** `auto_install`, `highlight`, `indent` and `foldexpr` do not match the current
   plugin. Recommended: update them to the current API, and get a C compiler from the dev feature.
 
 **Daily convenience** (pick each; "Recommended" is the default if you do nothing)
-- [ ] **File explorer.** Recommended: `fileExplorer = "wezterm start yazi"`, so Super+E works.
+- [x] **File explorer.** Decided 2026-12-31: yazi (`catp-yazi`) in a wezterm window, on Super+E and for opening folders. Nautilus (`catp-nautilus`) is the backup, on Super+1.
 - [ ] **Editor.** Recommended: nvim for `$EDITOR` and Super+D. Keep VS Code installed but unbound.
 - [ ] **Clipboard history** (cliphist into wofi). Recommended: defer until the lack is felt.
 - [ ] **Wi-Fi indicator.** Recommended: a network module in `catp-waybar`.
-- [ ] **Dark mode.** Recommended: set `color-scheme = prefer-dark` through home-manager dconf.
+- [x] **Dark mode.** Decided 2026-12-31: `gtk.colorScheme = "dark"` in the `laptop-station` role.
+- [x] **App theming.** Decided 2026-12-31: `catp-gtk` and `catp-qt` put GTK and Qt apps in the catp palette.
 - [ ] **tmux.** Recommended: mouse on, scrollback raised from 2,000 to 50,000 lines.
 - [ ] **Snapshots.** Recommended: `btrbk` on `@home` with local snapshots only. This is protection
   against mistakes, not a backup. Off-site backup stays in Phase 9.
@@ -225,7 +227,7 @@ Phase 0 deliverable verified 2026-12-26: `nix flake check ./src` passes.
 - [ ] Dev feature: JavaScript, TypeScript, Go, Rust, C, C++, Python, Java toolchains (no `dev` feature exists yet)
 - [ ] Admin feature: deploy-rs, agenix access (devshell has these for flake work; no host-level admin feature)
 - [x] Notification daemon: dropped on purpose (mako removed from `sunset-niri`; notifications are off). See Decision Log 2026-12-31.
-- [x] Screen lock + idle management (sunset-hyprlock lock screen, sway-idle: idle lock, display off, lock before suspend). Verified on hardware 2026-12-31.
+- [~] Screen lock + idle management (sunset-hyprlock lock screen, sway-idle: idle lock, display off, lock before suspend). Manual lock works. The idle side was wrongly marked verified: swayidle could not find hyprlock or niri (reproduced 2026-12-31 with `loginctl lock-session`). Fixed; lock on idle, display off and `loginctl lock-session` verified on hardware 2026-12-31 (idle timers tested with shortened times). Still to check: the screen is locked after a suspend (lid close), since nothing makes suspend wait for the lock.
 - [x] Waybar status bar (`catp-waybar`). Verified on hardware 2026-12-31.
 - [x] eww widgets (`catp-eww`; runs one daemon, see Known Issues). Verified on hardware 2026-12-31.
 - [x] Hardware abstraction: disko config (`disk-vivobook.nix`), facter-based hardware detection; NIC renames not needed yet (single NIC, no router-style multi-NIC host)

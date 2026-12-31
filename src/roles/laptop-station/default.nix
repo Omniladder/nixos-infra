@@ -17,13 +17,16 @@
     ../../features/catp-chromium   # web browser (secondary)
     ../../features/catp-wezterm    # terminal
     ../../features/catp-tmux       # terminal multiplexer
-    ../../features/catp-yazi       # file explorer (secondary)
+    ../../features/catp-yazi       # file explorer
+    ../../features/catp-nautilus   # backup file explorer, graphical
     ../../features/omniladder-nvim     # editor (secondary)
     ../../features/omniladder-zsh      # login shell
     ../../features/sunset-wofi       # app launcher (Super+Space)
     ../../features/sunset-hyprlock   # lock screen (hyprlock) in the sunset theme
     ../../features/catp-wlogout    # logout/power screen (wlogout) in the catp theme; opened by the waybar power button
     ../../features/sway-idle         # idle lock, display off, suspend (lock = default screenLock)
+    ../../features/catp-gtk          # GTK apps in the catp palette
+    ../../features/catp-qt           # Qt apps in the catp palette
     ../../features/omniladder-claude  # Claude Code CLI (via claude-code-nix, not nixpkgs) + TUI preference (fullscreen)
     ../../features/catp-eww           # eww desktop widget (stats panel + power buttons)
     ../../features/catp-waybar        # top bar (launcher, workspaces, clock, volume, brightness, network, battery)
@@ -34,7 +37,7 @@
     ../../hosts/options.nix               # schema for my.hardware.*
     ../../modules/omniladder.nix          # the omniladder user
     ../../modules/fkeys.nix               # Fn-row keys: volume, mic, brightness, kbd backlight, media
-    ../../modules/hyper-keys.nix          # Hyper (Caps Lock) J/K + arrows as Page Down / Page Up
+    ../../modules/hyper-keys.nix          # Hyper (Caps Lock) H/J/K/L + arrows as Home, End, Page Down, Page Up
     ../../modules/networking.nix          # NetworkManager for WiFi
     ../../modules/power-management.nix    # TLP + thermald battery/thermal tuning
     ../../modules/maintenance.nix         # Nix GC, store optimise, boot menu limit, fwupd
@@ -62,7 +65,31 @@
     # The catp-eww widget brings its own tools (see features/catp-eww).
     pkgs.brightnessctl
     pkgs.wireplumber      # wpctl
+
+    # Basic tools that other programs, install scripts and editor plugins expect to find.
+    # gcc comes from features/omniladder-nvim too; it is listed here so it does not depend on that.
+    pkgs.gcc
+    pkgs.gnumake
+    pkgs.cmake
+    pkgs.pkg-config
+    pkgs.nodejs           # node, npm, npx
+    pkgs.python3
+    pkgs.unzip
+    pkgs.zip
+    pkgs.wget
+    pkgs.jq
+    pkgs.fd
+    pkgs.file
+    pkgs.tree
   ];
+
+  # Lets ordinary prebuilt Linux programs run (npm packages, language servers from Mason, downloaded
+  # binaries). NixOS has no standard dynamic loader, so without this they fail with "No such file".
+  programs.nix-ld.enable = true;
+
+  # comma: ", <program>" runs a program once without installing it, e.g. ", cowsay hi". Typing a
+  # command that is not installed also lists the packages that have it.
+  programs.nix-index-database.comma.enable = true;
 
   # `switch` rebuilds this laptop from the local checkout (see switch.sh). Run with bash,
   # not sh: the script uses bash-only options (pipefail) and fails under dash.
@@ -81,6 +108,7 @@
     "catp-wezterm"
     "catp-tmux"
     "catp-yazi"
+    "catp-nautilus"
     "omniladder-nvim"
     "omniladder-zsh"
     "sunset-wofi"
@@ -91,6 +119,8 @@
     "catp-eww"
     "catp-waybar"
     "catp-swaync"
+    "catp-gtk"
+    "catp-qt"
     "catp-sddm"
     "displaylink"
     "omniladder-nirimon"
@@ -100,11 +130,24 @@
   my.hyperKeys.enable = true;
 
   # Idle handling (features/sway-idle): lock with the same command as Super+\, and turn the
-  # displays off with niri after 10 minutes idle.
-  my.sway-idle.displayOffCommand = "niri msg action power-off-monitors";
+  # displays off with niri after 10 minutes idle. niri is not on the swayidle service's PATH.
+  my.sway-idle.displayOffCommand = "${config.programs.niri.package}/bin/niri msg action power-off-monitors";
 
   # The waybar power button opens the power menu (features/catp-wlogout).
   my.catp-waybar.powerCommand = config.my.default-apps.powerMenu;
+
+  # Soteria, the polkit agent: shows the password window when a graphical app asks for admin
+  # rights. niri does not come with one, and without it those requests just fail.
+  security.soteria.enable = true;
+
+  # Dark mode by default: the desktop-wide preference (color-scheme) that GTK apps, Firefox,
+  # Chromium and websites follow. The GTK theme and colors come from features/catp-gtk.
+  home-manager.sharedModules = [{
+    gtk = {
+      enable = true;
+      colorScheme = "dark";
+    };
+  }];
 
   # The omniladder password hash, decrypted by agenix at activation.
   #age.secrets.omniladder-password.file = ../../secrets/omniladder-password.age;

@@ -1,0 +1,124 @@
+# Catppuccin Mocha for yazi, with the mauve accent the other catp features use. Only the colors
+# are set; anything left out (symbols, file type icons) keeps yazi's built-in dark theme.
+# The color theme for code previews is added in default.nix.
+
+[app]
+overall = { bg = "#1e1e2e" }
+
+[mgr]
+cwd            = { fg = "#cba6f7", bold = true }
+find_keyword   = { fg = "#f9e2af", bold = true, italic = true, underline = true }
+find_position  = { fg = "#f5c2e7", bg = "reset", bold = true, italic = true }
+symlink_target = { fg = "#94e2d5", italic = true }
+
+marker_copied   = { fg = "#a6e3a1", bg = "#a6e3a1" }
+marker_cut      = { fg = "#f38ba8", bg = "#f38ba8" }
+marker_marked   = { fg = "#94e2d5", bg = "#94e2d5" }
+marker_selected = { fg = "#f9e2af", bg = "#f9e2af" }
+
+count_copied   = { fg = "#11111b", bg = "#a6e3a1" }
+count_cut      = { fg = "#11111b", bg = "#f38ba8" }
+count_selected = { fg = "#11111b", bg = "#f9e2af" }
+
+border_style = { fg = "#45475a" }
+
+[tabs]
+active   = { fg = "#11111b", bg = "#cba6f7", bold = true }
+inactive = { fg = "#cdd6f4", bg = "#313244" }
+
+[mode]
+normal_main = { fg = "#11111b", bg = "#cba6f7", bold = true }
+normal_alt  = { fg = "#cba6f7", bg = "#313244" }
+select_main = { fg = "#11111b", bg = "#a6e3a1", bold = true }
+select_alt  = { fg = "#a6e3a1", bg = "#313244" }
+unset_main  = { fg = "#11111b", bg = "#f38ba8", bold = true }
+unset_alt   = { fg = "#f38ba8", bg = "#313244" }
+
+# The highlighted row in each of the three columns.
+[indicator]
+parent  = { fg = "#cdd6f4", bg = "#313244" }
+current = { fg = "#11111b", bg = "#cba6f7", bold = true }
+preview = { fg = "#cdd6f4", bg = "#313244" }
+
+[status]
+overall         = { fg = "#cdd6f4" }
+perm_sep        = { fg = "#6c7086" }
+perm_type       = { fg = "#89b4fa" }
+perm_read       = { fg = "#f9e2af" }
+perm_write      = { fg = "#f38ba8" }
+perm_exec       = { fg = "#a6e3a1" }
+progress_label  = { fg = "#cdd6f4", bold = true }
+progress_normal = { fg = "#cba6f7", bg = "#313244" }
+progress_error  = { fg = "#f38ba8", bg = "#313244" }
+
+# The popup that lists what the next key does.
+[which]
+border          = { fg = "#cba6f7" }
+mask            = { bg = "#181825" }
+cand            = { fg = "#94e2d5" }
+rest            = { fg = "#a6adc8" }
+desc            = { fg = "#cba6f7" }
+separator_style = { fg = "#6c7086" }
+
+[confirm]
+border  = { fg = "#cba6f7" }
+title   = { fg = "#cba6f7" }
+body    = { fg = "#cdd6f4" }
+list    = { fg = "#cdd6f4" }
+btn_yes = { fg = "#11111b", bg = "#cba6f7", bold = true }
+btn_no  = { fg = "#cdd6f4" }
+
+# The file details popup (Tab).
+[spot]
+border   = { fg = "#cba6f7" }
+title    = { fg = "#cba6f7" }
+tbl_col  = { fg = "#b4befe" }
+tbl_cell = { fg = "#11111b", bg = "#cba6f7" }
+
+[notify]
+title_info  = { fg = "#a6e3a1" }
+title_warn  = { fg = "#f9e2af" }
+title_error = { fg = "#f38ba8" }
+
+[pick]
+border   = { fg = "#cba6f7" }
+active   = { fg = "#cba6f7", bold = true }
+inactive = { fg = "#cdd6f4" }
+
+[input]
+border   = { fg = "#cba6f7" }
+title    = { fg = "#cba6f7" }
+value    = { fg = "#cdd6f4" }
+selected = { bg = "#45475a" }
+
+[cmp]
+border   = { fg = "#cba6f7" }
+active   = { fg = "#11111b", bg = "#cba6f7" }
+inactive = { fg = "#cdd6f4" }
+
+[tasks]
+border  = { fg = "#cba6f7" }
+title   = { fg = "#cba6f7" }
+hovered = { fg = "#cba6f7", bold = true }
+
+[help]
+border  = { fg = "#cba6f7" }
+chord   = { fg = "#94e2d5" }
+action  = { fg = "#cdd6f4" }
+hovered = { fg = "#11111b", bg = "#cba6f7", bold = true }
+
+# File name colors. The first matching rule wins.
+[filetype]
+rules = [
+  { mime = "**/image/*", fg = "#94e2d5" },
+  { mime = "**/{audio,video}/*", fg = "#f9e2af" },
+  { mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#f5c2e7" },
+  { mime = "**/application/{pdf,doc,rtf}", fg = "#a6e3a1" },
+  { mime = "vfs/{absent,stale}", fg = "#6c7086" },
+  { url = "*", is = "orphan", fg = "#11111b", bg = "#f38ba8" },
+  { url = "*", is = "exec", fg = "#a6e3a1" },
+  { url = "*", is = "dummy", fg = "#11111b", bg = "#f38ba8" },
+  { url = "*/", is = "dummy", fg = "#11111b", bg = "#f38ba8" },
+  { url = "*/", fg = "#89b4fa" },
+  { url = "*", fg = "#cdd6f4" },
+]

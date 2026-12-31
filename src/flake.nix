@@ -66,13 +66,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # nvim-config: github:Omniladder/nvim-config, used by features/omniladder-nvim.
-    # Not a flake, just a source tree. Pinned like every other input so evaluation
-    # stays pure; ./switch.sh re-pins it to master's current tip before every switch,
-    # so it's effectively always up to date without needing --impure anywhere.
-    nvim-config = {
-      url = "github:Omniladder/nvim-config/master";
-      flake = false;
+    # nix-index-database: a ready-made list of which nixpkgs package has which program, rebuilt
+    # weekly. comma (", cowsay hi") needs it to find programs; nixpkgs has comma but not the list,
+    # and building it locally would be a slow manual step. Used by roles/laptop-station.
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 

@@ -71,7 +71,7 @@ GOOD: "Add services.dnsmasq.enable = true; to modules/roles/router.nix, commit, 
 - flake-parts (required for organization)
 - agenix (secrets)
 - deploy-rs (deployments)
-- disko, nixos-facter-modules, claude-code, nvim-config (current set: see src/flake.nix)
+- disko, nixos-facter-modules, claude-code, nix-index-database (current set: see src/flake.nix)
 
 ### 4. Stable by Default
 

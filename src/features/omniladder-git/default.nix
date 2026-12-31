@@ -6,6 +6,20 @@ in {
   config = lib.mkIf enabled {
     environment.systemPackages = [ pkgs.git ];
 
+    # Short names for everyday git. Nothing here throws work away; type those commands in full.
+    environment.shellAliases = {
+      gs = "git status --short --branch";
+      gd = "git diff";
+      gds = "git diff --staged"; # what the next commit will contain
+      ga = "git add";
+      gaa = "git add --all";
+      gcm = "git commit -m";
+      gp = "git push";
+      gpl = "git pull";
+      gsw = "git switch";
+      gl = "git log --oneline --graph -20"; # log, not pull as in Oh My Zsh
+    };
+
     home-manager.sharedModules = [{
       programs.git = {
         enable = true;

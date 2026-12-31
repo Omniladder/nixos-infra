@@ -20,8 +20,8 @@ Use the flake attribute (`Vivobook`), not the hostname, after `--flake .#`:
 `nixos-rebuild build-vm --flake .#Vivobook`.
 
 For day-to-day rebuilds, prefer `../switch.sh Vivobook` (from the repo root) over
-calling `nixos-rebuild switch` directly — it re-pins `nvim-config` to master's
-current tip first, so the editor config stays fresh.
+calling `nixos-rebuild switch` directly — it re-pins `claude-code` to its latest
+release first. The nvim config is not pinned: it is a local checkout in `~/configs/nvim-config`.
 
 ## 1. Check the config
 

@@ -13,6 +13,7 @@
         inputs.agenix.nixosModules.default
         inputs.disko.nixosModules.disko                  # declares disko.devices
         inputs.nixos-facter-modules.nixosModules.facter  # declares facter.reportPath
+        inputs.nix-index-database.nixosModules.default   # declares programs.nix-index-database
         ../modules/home-manager.nix                      # per-user config (home-manager)
 
         # This machine and its role (the role imports the shared modules)

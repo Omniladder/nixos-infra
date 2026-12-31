@@ -9,8 +9,8 @@
 # session is locked through logind (loginctl lock-session).
 #
 # The lock command is my.default-apps.screenLock, so nothing here names a tool.
-# The display-off command is an option. The role that runs the compositor sets the display-off
-# command, e.g. my.sway-idle.displayOffCommand = "niri msg action power-off-monitors";
+# The display-off command is an option, set by the role that runs the compositor.
+# The swayidle service has only bash on its PATH, so both commands must be full store paths.
 #
 # Turns on when "sway-idle" is in my.features.
 { config, lib, pkgs, ... }:
@@ -23,7 +23,7 @@ in {
   options.my.sway-idle.displayOffCommand = lib.mkOption {
     type = lib.types.nullOr lib.types.str;
     default = null;
-    example = "niri msg action power-off-monitors";
+    example = lib.literalExpression ''"''${pkgs.niri}/bin/niri msg action power-off-monitors"'';
     description = "Command that turns the displays off after 10 minutes idle. Null leaves displays on.";
   };
 
@@ -31,6 +31,9 @@ in {
     home-manager.sharedModules = [{
       services.swayidle = {
         enable = true;
+        # Drops home-manager's default "-w" (wait for each command), so a lock command that runs
+        # until unlock can't hold back display-off and suspend.
+        extraArgs = [ ];
         timeouts =
           [ { timeout = 300; command = d.screenLock; } ]
           ++ lib.optional (cfg.displayOffCommand != null) {
