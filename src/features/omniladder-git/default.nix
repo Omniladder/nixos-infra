@@ -1,8 +1,15 @@
 # omniladder-git feature: git version control system
 # Turns on when "omniladder-git" is in my.features.
-{ config, lib, pkgs, ... }:
-let enabled = lib.elem "omniladder-git" config.my.features;
-in {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  enabled = lib.elem "omniladder-git" config.my.features;
+in
+{
   config = lib.mkIf enabled {
     environment.systemPackages = [ pkgs.git ];
 
@@ -20,40 +27,42 @@ in {
       gl = "git log --oneline --graph -20"; # log, not pull as in Oh My Zsh
     };
 
-    home-manager.sharedModules = [{
-      programs.git = {
-        enable = true;
+    home-manager.sharedModules = [
+      {
+        programs.git = {
+          enable = true;
 
-        settings = {
-          user.name = "Omniladder";
-          user.email = "dustintobrien@gmail.com";
-          init.defaultBranch = "main";
-          pull.rebase = true;
-          push.autoSetupRemote = true;
+          settings = {
+            user.name = "Omniladder";
+            user.email = "dustintobrien@gmail.com";
+            init.defaultBranch = "main";
+            pull.rebase = true;
+            push.autoSetupRemote = true;
+          };
+
+          ignores = [
+            # Nix
+            "result"
+            "result-*"
+            ".direnv"
+
+            # Vim/Neovim
+            "*.swp"
+            "*.swo"
+            "*~"
+
+            # Editors
+            ".idea"
+
+            # macOS
+            ".DS_Store"
+
+            # Secrets
+            ".env"
+            ".env.local"
+          ];
         };
-
-        ignores = [
-          # Nix
-          "result"
-          "result-*"
-          ".direnv"
-
-          # Vim/Neovim
-          "*.swp"
-          "*.swo"
-          "*~"
-
-          # Editors
-          ".idea"
-
-          # macOS
-          ".DS_Store"
-
-          # Secrets
-          ".env"
-          ".env.local"
-        ];
-      };
-    }];
+      }
+    ];
   };
 }

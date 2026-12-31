@@ -26,11 +26,18 @@
 # store), so changes made in Claude Code (e.g. /config, /model) save straight into this
 # repo, with no switch. The path is the laptop's checkout; the file must be committed for
 # the repo to rebuild elsewhere. Never put secrets (e.g. API keys under "env") in it.
-{ config, lib, pkgs, inputs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
 let
   enabled = lib.elem "omniladder-claude" config.my.features;
   settingsPath = "/home/omniladder/nixos-infra/src/features/omniladder-claude/settings.json";
-in {
+in
+{
   config = lib.mkIf enabled {
     nixpkgs.overlays = [ inputs.claude-code.overlays.default ];
     environment.systemPackages = [ pkgs.claude-code ];
@@ -41,9 +48,10 @@ in {
       };
     };
 
-    home-manager.sharedModules = [({ config, ... }: {
-      home.file.".claude/settings.json".source =
-        config.lib.file.mkOutOfStoreSymlink settingsPath;
-    })];
+    home-manager.sharedModules = [
+      ({ config, ... }: {
+        home.file.".claude/settings.json".source = config.lib.file.mkOutOfStoreSymlink settingsPath;
+      })
+    ];
   };
 }

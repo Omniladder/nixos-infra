@@ -19,7 +19,12 @@
 # udev rule (catp-eww has its own copy too; each feature declares what it needs).
 #
 # Turns on when "catp-waybar" is in my.features.
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   enabled = lib.elem "catp-waybar" config.my.features;
   cfg = config.my.catp-waybar;
@@ -44,7 +49,6 @@ let
   glyph = hex: builtins.fromJSON ''"\u${hex}"'';
 
   hasLauncher = d.appLauncher != null;
-
 
   modules = {
     "custom/launcher" = {
@@ -123,7 +127,18 @@ let
       format = "{icon} {capacity}%";
       format-charging = "󰂄 {capacity}%";
       format-plugged = "󰚥 {capacity}%";
-      format-icons = [ "󰁺" "󰁻" "󰁼" "󰁽" "󰁾" "󰁿" "󰂀" "󰂁" "󰂂" "󰁹" ];
+      format-icons = [
+        "󰁺"
+        "󰁻"
+        "󰁼"
+        "󰁽"
+        "󰁾"
+        "󰁿"
+        "󰂀"
+        "󰂁"
+        "󰂂"
+        "󰁹"
+      ];
       tooltip-format = "{timeTo} · {capacity}%";
     };
 
@@ -134,17 +149,23 @@ let
     };
   };
 
-  leftModules = lib.optional hasLauncher "custom/launcher" ++ [ "custom/output" "niri/workspaces" ];
+  leftModules = lib.optional hasLauncher "custom/launcher" ++ [
+    "custom/output"
+    "niri/workspaces"
+  ];
   hasNotifications = d.notificationStatus != null && d.notificationCenter != null;
 
   rightModules = [
     "custom/brightness"
     "custom/volume"
-  ] ++ lib.optional hasNotifications "custom/notifications" ++ [
+  ]
+  ++ lib.optional hasNotifications "custom/notifications"
+  ++ [
     "battery"
     "custom/power"
   ];
-in {
+in
+{
   options.my.catp-waybar.powerCommand = lib.mkOption {
     type = lib.types.nullOr lib.types.str;
     default = null;
@@ -153,28 +174,34 @@ in {
 
   config = lib.mkIf enabled {
     # Text uses "JetBrainsMono Nerd Font"; the bell's emoji icon needs a colour emoji font.
-    fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono pkgs.noto-fonts-color-emoji ];
+    fonts.packages = [
+      pkgs.nerd-fonts.jetbrains-mono
+      pkgs.noto-fonts-color-emoji
+    ];
 
     # brightnessctl's udev rule hands the backlight to the "video" group, so the bar can
     # change brightness without root. The user must be in that group (see laptop-station).
     services.udev.packages = [ pkgs.brightnessctl ];
 
-    home-manager.sharedModules = [ {
-      programs.waybar = {
-        enable = true;
-        systemd.enable = true;
-        style = ./style.css;
-        settings.mainBar = {
-          layer = "top";
-          position = "top";
-          height = 40;
-          spacing = 0;
-          exclusive = true;
-          "modules-left" = leftModules;
-          "modules-center" = [ "clock" ];
-          "modules-right" = rightModules;
-        } // modules;
-      };
-    } ];
+    home-manager.sharedModules = [
+      {
+        programs.waybar = {
+          enable = true;
+          systemd.enable = true;
+          style = ./style.css;
+          settings.mainBar = {
+            layer = "top";
+            position = "top";
+            height = 40;
+            spacing = 0;
+            exclusive = true;
+            "modules-left" = leftModules;
+            "modules-center" = [ "clock" ];
+            "modules-right" = rightModules;
+          }
+          // modules;
+        };
+      }
+    ];
   };
 }

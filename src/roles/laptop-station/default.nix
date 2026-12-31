@@ -5,42 +5,42 @@
 # in the imports, then the shared modules.
 { config, pkgs, ... }: {
   imports = [
-    ./set-default-apps.nix                     # sets my.default-apps (commands) and imports its schema
-    ../../features/features.nix            # declares my.features
-    ../../features/catp-grub               # GRUB boot loader + catp theme
-    ../../features/sunset-niri             # niri desktop, sunset-wallpaper theme
-    ../../features/private-ssh            # OpenSSH host key for agenix
-    ../../features/omniladder-git         # git version control system
-    ../../features/catp-firefox    # web browser
-    ../../features/catp-alacritty  # terminal (secondary)
-    ../../features/omniladder-vscode     # editor (VS Code; unfree, so allowUnfree is set here)
-    ../../features/catp-chromium   # web browser (secondary)
-    ../../features/catp-wezterm    # terminal
-    ../../features/catp-tmux       # terminal multiplexer
-    ../../features/catp-yazi       # file explorer
-    ../../features/catp-nautilus   # backup file explorer, graphical
-    ../../features/omniladder-nvim     # editor (secondary)
-    ../../features/omniladder-zsh      # login shell
-    ../../features/sunset-wofi       # app launcher (Super+Space)
-    ../../features/sunset-hyprlock   # lock screen (hyprlock) in the sunset theme
-    ../../features/catp-wlogout    # logout/power screen (wlogout) in the catp theme; opened by the waybar power button
-    ../../features/sway-idle         # idle lock, display off, suspend (lock = default screenLock)
-    ../../features/catp-gtk          # GTK apps in the catp palette
-    ../../features/catp-qt           # Qt apps in the catp palette
-    ../../features/omniladder-claude  # Claude Code CLI (via claude-code-nix, not nixpkgs) + TUI preference (fullscreen)
-    ../../features/catp-eww           # eww desktop widget (stats panel + power buttons)
-    ../../features/catp-waybar        # top bar (launcher, workspaces, clock, volume, brightness, network, battery)
-    ../../features/catp-swaync        # notification daemon + center (swaync) in the catp theme
-    ../../features/catp-sddm          # SDDM login screen + catp theme
-    ../../features/displaylink        # DisplayLink USB display driver (needs the zip in the store; see the feature)
+    ./set-default-apps.nix # sets my.default-apps (commands) and imports its schema
+    ../../features/features.nix # declares my.features
+    ../../features/catp-grub # GRUB boot loader + catp theme
+    ../../features/sunset-niri # niri desktop, sunset-wallpaper theme
+    ../../features/private-ssh # OpenSSH host key for agenix
+    ../../features/omniladder-git # git version control system
+    ../../features/catp-firefox # web browser
+    ../../features/catp-alacritty # terminal (secondary)
+    ../../features/omniladder-vscode # editor (VS Code; unfree, so allowUnfree is set here)
+    ../../features/catp-chromium # web browser (secondary)
+    ../../features/catp-wezterm # terminal
+    ../../features/catp-tmux # terminal multiplexer
+    ../../features/catp-yazi # file explorer
+    ../../features/catp-nautilus # backup file explorer, graphical
+    ../../features/omniladder-nvim # editor (secondary)
+    ../../features/omniladder-zsh # login shell
+    ../../features/sunset-wofi # app launcher (Super+Space)
+    ../../features/sunset-hyprlock # lock screen (hyprlock) in the sunset theme
+    ../../features/catp-wlogout # logout/power screen (wlogout) in the catp theme; opened by the waybar power button
+    ../../features/sway-idle # idle lock, display off, suspend (lock = default screenLock)
+    ../../features/catp-gtk # GTK apps in the catp palette
+    ../../features/catp-qt # Qt apps in the catp palette
+    ../../features/omniladder-claude # Claude Code CLI (via claude-code-nix, not nixpkgs) + TUI preference (fullscreen)
+    ../../features/catp-eww # eww desktop widget (stats panel + power buttons)
+    ../../features/catp-waybar # top bar (launcher, workspaces, clock, volume, brightness, network, battery)
+    ../../features/catp-swaync # notification daemon + center (swaync) in the catp theme
+    ../../features/catp-sddm # SDDM login screen + catp theme
+    ../../features/displaylink # DisplayLink USB display driver (needs the zip in the store; see the feature)
     ../../features/omniladder-nirimon # nirimon niri monitor layout TUI, personal (omniladder user only)
-    ../../hosts/options.nix               # schema for my.hardware.*
-    ../../modules/omniladder.nix          # the omniladder user
-    ../../modules/fkeys.nix               # Fn-row keys: volume, mic, brightness, kbd backlight, media
-    ../../modules/hyper-keys.nix          # Hyper (Caps Lock) H/J/K/L + arrows as Home, End, Page Down, Page Up
-    ../../modules/networking.nix          # NetworkManager for WiFi
-    ../../modules/power-management.nix    # TLP + thermald battery/thermal tuning
-    ../../modules/maintenance.nix         # Nix GC, store optimise, boot menu limit, fwupd
+    ../../hosts/options.nix # schema for my.hardware.*
+    ../../modules/omniladder.nix # the omniladder user
+    ../../modules/fkeys.nix # Fn-row keys: volume, mic, brightness, kbd backlight, media
+    ../../modules/hyper-keys.nix # Hyper (Caps Lock) H/J/K/L + arrows as Home, End, Page Down, Page Up
+    ../../modules/networking.nix # NetworkManager for WiFi
+    ../../modules/power-management.nix # TLP + thermald battery/thermal tuning
+    ../../modules/maintenance.nix # Nix GC, store optimise, boot menu limit, fwupd
   ];
 
   system.stateVersion = "25.05";
@@ -58,13 +58,13 @@
     pkgs.spotify
     pkgs.spotify-player
     pkgs.bluetuith
-    pkgs.wiremix         # TUI sound mixer: pick the output device (PipeWire)
+    pkgs.wiremix # TUI sound mixer: pick the output device (PipeWire)
     pkgs.vesktop
     pkgs.fastfetch
     # wpctl and brightnessctl are also used by the niri volume/brightness binds.
     # The catp-eww widget brings its own tools (see features/catp-eww).
     pkgs.brightnessctl
-    pkgs.wireplumber      # wpctl
+    pkgs.wireplumber # wpctl
 
     # Basic tools that other programs, install scripts and editor plugins expect to find.
     # gcc comes from features/omniladder-nvim too; it is listed here so it does not depend on that.
@@ -72,7 +72,7 @@
     pkgs.gnumake
     pkgs.cmake
     pkgs.pkg-config
-    pkgs.nodejs           # node, npm, npx
+    pkgs.nodejs # node, npm, npx
     pkgs.python3
     pkgs.unzip
     pkgs.zip
@@ -142,12 +142,14 @@
 
   # Dark mode by default: the desktop-wide preference (color-scheme) that GTK apps, Firefox,
   # Chromium and websites follow. The GTK theme and colors come from features/catp-gtk.
-  home-manager.sharedModules = [{
-    gtk = {
-      enable = true;
-      colorScheme = "dark";
-    };
-  }];
+  home-manager.sharedModules = [
+    {
+      gtk = {
+        enable = true;
+        colorScheme = "dark";
+      };
+    }
+  ];
 
   # The omniladder password hash, decrypted by agenix at activation.
   #age.secrets.omniladder-password.file = ../../secrets/omniladder-password.age;

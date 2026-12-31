@@ -15,7 +15,12 @@
 # a niri reload), so this service runs `nirimon -profile default` once niri is up and
 # every monitor named in the profile is connected. It waits up to 60 seconds for that,
 # then applies the profile anyway so a missing monitor still gets the rest of the layout.
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   enabled = lib.elem "omniladder-nirimon" config.my.features;
   profileName = "default";
@@ -23,7 +28,10 @@ let
 
   applyProfile = pkgs.writeShellApplication {
     name = "nirimon-apply-profile";
-    runtimeInputs = [ pkgs.jq pkgs.niri ];
+    runtimeInputs = [
+      pkgs.jq
+      pkgs.niri
+    ];
     text = ''
       profile="''${XDG_CONFIG_HOME:-$HOME/.config}/nirimon/profiles/${profileName}.json"
       wanted=$(jq -r '.monitors[].name' "$profile")
@@ -43,28 +51,31 @@ let
       exec ${pkgs.nirimon}/bin/nirimon -profile ${profileName}
     '';
   };
-in {
+in
+{
   config = lib.mkIf enabled {
-    home-manager.sharedModules = [({ config, ... }: {
-      home.packages = [ pkgs.nirimon ];
+    home-manager.sharedModules = [
+      ({ config, ... }: {
+        home.packages = [ pkgs.nirimon ];
 
-      home.file.".config/nirimon/profiles/${profileName}.json".source =
-        config.lib.file.mkOutOfStoreSymlink profilePath;
+        home.file.".config/nirimon/profiles/${profileName}.json".source =
+          config.lib.file.mkOutOfStoreSymlink profilePath;
 
-      systemd.user.services.nirimon-profile = {
-        Unit = {
-          Description = "Apply the nirimon ${profileName} monitor profile after niri starts";
-          After = [ "niri.service" ];
-          BindsTo = [ "niri.service" ];
-          PartOf = [ "graphical-session.target" ];
+        systemd.user.services.nirimon-profile = {
+          Unit = {
+            Description = "Apply the nirimon ${profileName} monitor profile after niri starts";
+            After = [ "niri.service" ];
+            BindsTo = [ "niri.service" ];
+            PartOf = [ "graphical-session.target" ];
+          };
+          Service = {
+            Type = "oneshot";
+            RemainAfterExit = true;
+            ExecStart = "${applyProfile}/bin/nirimon-apply-profile";
+          };
+          Install.WantedBy = [ "niri.service" ];
         };
-        Service = {
-          Type = "oneshot";
-          RemainAfterExit = true;
-          ExecStart = "${applyProfile}/bin/nirimon-apply-profile";
-        };
-        Install.WantedBy = [ "niri.service" ];
-      };
-    })];
+      })
+    ];
   };
 }

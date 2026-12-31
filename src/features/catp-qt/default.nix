@@ -25,15 +25,18 @@ let
       standard_dialogs = "xdgdesktopportal";
     };
   };
-in {
+in
+{
   config = lib.mkIf enabled {
-    home-manager.sharedModules = [{
-      qt = {
-        enable = true;
-        platformTheme.name = "qtct";
-        qt5ctSettings = settings;
-        qt6ctSettings = settings;
-      };
-    }];
+    home-manager.sharedModules = [
+      {
+        qt = {
+          enable = true;
+          platformTheme.name = "qtct";
+          qt5ctSettings = settings;
+          qt6ctSettings = settings;
+        };
+      }
+    ];
   };
 }

@@ -11,7 +11,12 @@
 # explorer (roles/laptop-station/set-default-apps.nix).
 #
 # Turns on when "catp-yazi" is in my.features.
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   enabled = lib.elem "catp-yazi" config.my.features;
 
@@ -20,18 +25,21 @@ let
     variant = "mocha";
     themeList = [ "bat" ];
   };
-in {
+in
+{
   config = lib.mkIf enabled {
     fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
 
-    home-manager.sharedModules = [{
-      programs.yazi = {
-        enable = true;
-        shellWrapperName = "y";
-        theme = lib.recursiveUpdate (lib.importTOML ./theme.toml) {
-          mgr.syntect_theme = "${previewTheme}/bat/Catppuccin Mocha.tmTheme";
+    home-manager.sharedModules = [
+      {
+        programs.yazi = {
+          enable = true;
+          shellWrapperName = "y";
+          theme = lib.recursiveUpdate (lib.importTOML ./theme.toml) {
+            mgr.syntect_theme = "${previewTheme}/bat/Catppuccin Mocha.tmTheme";
+          };
         };
-      };
-    }];
+      }
+    ];
   };
 }

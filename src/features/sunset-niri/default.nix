@@ -15,7 +15,12 @@
 # A default that is null gets no bind.
 #
 # Turns on when "sunset-niri" is in my.features.
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   enabled = lib.elem "sunset-niri" config.my.features;
   d = config.my.default-apps;
@@ -25,27 +30,40 @@ let
 
   # One bind: <prefix>+<keys> runs the command, titled for the show-hotkey-overlay
   # popup. Empty if the command is null.
-  bindWith = prefix: keys: title: command:
-    lib.optional (command != null)
-    "${prefix}+${keys} hotkey-overlay-title=\"${title}\" { spawn-sh \"${command}\"; }";
+  bindWith =
+    prefix: keys: title: command:
+    lib.optional (
+      command != null
+    ) "${prefix}+${keys} hotkey-overlay-title=\"${title}\" { spawn-sh \"${command}\"; }";
   bind = bindWith leader;
 
-  defaultBinds = lib.concatStringsSep "\n    " (lib.concatLists ([
-    (bind "Space" "App Launcher" d.appLauncher)
-    (bind "Q" "Terminal" d.terminal)
-    (bind "O" "Browser" d.browser)
-    (bind "E" "File Explorer" d.fileExplorer)
-    (bind "D" "Editor" d.editor)
-    (bind "Backslash" "Lock Screen" d.screenLock)
-    (bind "N" "Notifications" d.notificationCenter)
-  ] ++ map (n: bind (toString n) "Default App ${toString n}" d."default${toString n}")
-    (lib.range 0 9)));
+  defaultBinds = lib.concatStringsSep "\n    " (
+    lib.concatLists (
+      [
+        (bind "Space" "App Launcher" d.appLauncher)
+        (bind "Q" "Terminal" d.terminal)
+        (bind "O" "Browser" d.browser)
+        (bind "E" "File Explorer" d.fileExplorer)
+        (bind "D" "Editor" d.editor)
+        (bind "Backslash" "Lock Screen" d.screenLock)
+        (bind "N" "Notifications" d.notificationCenter)
+      ]
+      ++ map (n: bind (toString n) "Default App ${toString n}" d."default${toString n}") (lib.range 0 9)
+    )
+  );
 
-  kdl = pkgs.writeText "sunset-niri.kdl"
-    (builtins.replaceStrings
+  kdl = pkgs.writeText "sunset-niri.kdl" (
+    builtins.replaceStrings
       [ "@leader@" "@defaultBinds@" "@extraBinds@" "@wallpaper@" "@overviewWallpaper@" ]
-      [ leader defaultBinds config.my.niri.extraBinds "${./theme/sunset.png}" "${./theme/sunset-blurred.png}" ]
-      (builtins.readFile ./theme/sunset-niri.kdl));
+      [
+        leader
+        defaultBinds
+        config.my.niri.extraBinds
+        "${./theme/sunset.png}"
+        "${./theme/sunset-blurred.png}"
+      ]
+      (builtins.readFile ./theme/sunset-niri.kdl)
+  );
 
   # Cycles the default audio output to the next connected one (leader+Shift+A).
   # See theme/audio-cycle-output.sh for the discovery/switching logic itself.
@@ -61,7 +79,8 @@ let
   # Matches the cursor { xcursor-theme ... } set in sunset-niri.kdl.
   cursorTheme = pkgs.catppuccin-cursors.mochaDark;
   cursorName = "catppuccin-mocha-dark-cursors";
-in {
+in
+{
   options.my.niri.extraBinds = lib.mkOption {
     type = lib.types.lines;
     default = "";
@@ -84,15 +103,17 @@ in {
       audioCycleOutput
     ];
 
-    home-manager.sharedModules = [{
-      home.pointerCursor = {
-        enable = true;
-        package = cursorTheme;
-        name = cursorName;
-        size = 24;
-        gtk.enable = true;
-        x11.enable = true;
-      };
-    }];
+    home-manager.sharedModules = [
+      {
+        home.pointerCursor = {
+          enable = true;
+          package = cursorTheme;
+          name = cursorName;
+          size = 24;
+          gtk.enable = true;
+          x11.enable = true;
+        };
+      }
+    ];
   };
 }

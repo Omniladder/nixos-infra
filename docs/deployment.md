@@ -89,7 +89,7 @@ jobs:
         run: nix flake check
 
       - name: Format check
-        run: nix fmt --check
+        run: nix fmt -- --ci
 
   build:
     needs: check

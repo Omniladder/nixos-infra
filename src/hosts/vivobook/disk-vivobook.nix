@@ -1,8 +1,24 @@
 # Vivobook disk layout: unencrypted ESP, then one LUKS container holding btrfs
 # subvolumes. Disko applies it on install. Other machines get their own file.
-{ config, ... }:
-let opts = [ "compress=zstd" "noatime" ];
-in {
+{ config, lib, ... }:
+let
+  opts = [
+    "compress=zstd"
+    "noatime"
+  ];
+  swapGiB = 20; # a bit more than the 16 GB of RAM
+in
+{
+  # Disko only creates the swapfile on install. Setting the size here too makes NixOS
+  # recreate an existing swapfile that has a different size, at the next boot (a swapfile
+  # in use can't be replaced). mkForce replaces disko's entry for the same file, which has no size.
+  swapDevices = lib.mkForce [
+    {
+      device = "/swap/swapfile";
+      size = swapGiB * 1024; # MiB
+    }
+  ];
+
   disko.devices.disk.main = {
     type = "disk";
     device = config.my.hardware.disk;
@@ -29,11 +45,22 @@ in {
               type = "btrfs";
               extraArgs = [ "-f" ];
               subvolumes = {
-                "@root" = { mountpoint = "/";     mountOptions = opts; };
-                "@home" = { mountpoint = "/home"; mountOptions = opts; };
-                "@nix"  = { mountpoint = "/nix";  mountOptions = opts; };
-                # Swapfile size is an open decision (see docs/decisions/hardware-setup.md).
-                "@swap" = { mountpoint = "/swap"; swap.swapfile.size = "8G"; };
+                "@root" = {
+                  mountpoint = "/";
+                  mountOptions = opts;
+                };
+                "@home" = {
+                  mountpoint = "/home";
+                  mountOptions = opts;
+                };
+                "@nix" = {
+                  mountpoint = "/nix";
+                  mountOptions = opts;
+                };
+                "@swap" = {
+                  mountpoint = "/swap";
+                  swap.swapfile.size = "${toString swapGiB}G";
+                };
               };
             };
           };

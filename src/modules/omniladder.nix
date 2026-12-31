@@ -3,8 +3,10 @@
 #
 # Off by default. A role turns it on: my.omniladder.enable = true;
 { config, lib, ... }:
-let cfg = config.my.omniladder;
-in {
+let
+  cfg = config.my.omniladder;
+in
+{
   options.my.omniladder = {
     enable = lib.mkEnableOption "the omniladder user account";
   };

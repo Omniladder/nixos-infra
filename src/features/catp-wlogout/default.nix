@@ -13,7 +13,12 @@
 # Nothing here depends on another feature: it installs its own package, layout and style.
 #
 # Turns on when "catp-wlogout" is in my.features.
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   enabled = lib.elem "catp-wlogout" config.my.features;
   d = config.my.default-apps;
@@ -121,12 +126,14 @@ in
   config = lib.mkIf enabled {
     fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
 
-    home-manager.sharedModules = [{
-      # The package is also installed for the user so the power menu toggle finds it on PATH.
-      home.packages = [ pkgs.wlogout ];
+    home-manager.sharedModules = [
+      {
+        # The package is also installed for the user so the power menu toggle finds it on PATH.
+        home.packages = [ pkgs.wlogout ];
 
-      xdg.configFile."wlogout/layout".text = layout;
-      xdg.configFile."wlogout/style.css".text = style;
-    }];
+        xdg.configFile."wlogout/layout".text = layout;
+        xdg.configFile."wlogout/style.css".text = style;
+      }
+    ];
   };
 }

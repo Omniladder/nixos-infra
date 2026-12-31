@@ -2,7 +2,12 @@
 # Turns on when "catp-grub" is in my.features.
 #
 # The theme directory (theme/: theme.txt, fonts, images, icons) is built from this folder.
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   enabled = lib.elem "catp-grub" config.my.features;
 
@@ -10,7 +15,8 @@ let
     cp -r ${./theme} $out
     chmod -R u+w $out
   '';
-in {
+in
+{
   config = lib.mkIf enabled {
     boot.loader.efi.canTouchEfiVariables = true;
     boot.loader.grub = {

@@ -59,7 +59,7 @@ git config core.hooksPath .githooks/
 # Create .githooks/pre-commit
 cat > .githooks/pre-commit <<'EOF'
 #!/usr/bin/env bash
-nix fmt --check || {
+nix fmt -- --ci || {
   echo "Code not formatted. Run 'nix fmt' to fix."
   exit 1
 }

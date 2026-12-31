@@ -2,12 +2,15 @@
 # Every value is null until a role or host sets it.
 { lib, ... }:
 let
-  slot = description: lib.mkOption {
-    type = lib.types.nullOr lib.types.str;
-    default = null;
-    inherit description;
-  };
-in {
+  slot =
+    description:
+    lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = null;
+      inherit description;
+    };
+in
+{
   options.my.default-apps = {
     browser = slot "Default web browser.";
     terminal = slot "Default terminal.";
@@ -18,6 +21,8 @@ in {
     powerMenu = slot "Command that opens the power menu (lock, logout, suspend, reboot, shutdown).";
     notificationCenter = slot "Command that opens or closes the notification center (history panel).";
     notificationStatus = slot "Command that prints notification status as Waybar JSON, one line per change (e.g. swaync-client -swb).";
-  } // lib.genAttrs (map (n: "default${toString n}") (lib.range 0 9))
-    (_: slot "Secondary default slot.");
+  }
+  // lib.genAttrs (map (n: "default${toString n}") (lib.range 0 9)) (
+    _: slot "Secondary default slot."
+  );
 }

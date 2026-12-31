@@ -174,7 +174,7 @@ in {
                 "@root" = { mountpoint = "/";     mountOptions = opts; };
                 "@home" = { mountpoint = "/home"; mountOptions = opts; };
                 "@nix"  = { mountpoint = "/nix";  mountOptions = opts; };
-                "@swap" = { mountpoint = "/swap"; swap.swapfile.size = "8G"; };  # size: see Open Decisions
+                "@swap" = { mountpoint = "/swap"; swap.swapfile.size = "20G"; };
               };
             };
           };
@@ -249,7 +249,7 @@ In the niri config, lock as soon as the session starts:
 spawn-at-startup "swaylock"
 ```
 
-The swapfile size is a placeholder to confirm.
+The swapfile size is set in `src/hosts/vivobook/disk-vivobook.nix`.
 
 
 ## Migration Steps
@@ -285,7 +285,7 @@ mount -o subvol=@home /dev/mapper/cryptroot /mnt
 
 ## Open Decisions
 
-- [ ] **Swapfile size.** 8 GB is enough for suspend only. Hibernation needs at least the laptop's RAM size plus resume config.
+- [x] **Swapfile size.** Resolved: 20 GB, a bit more than the 16 GB of RAM. That is large enough for hibernation, but the resume config is not set up yet.
 - [ ] **btrfs or ext4.** btrfs is the plan. ext4 is the fallback if the first disko install should be as simple as possible.
 - [ ] **Keyring.** Autologin means the login password never unlocks GNOME Keyring. Options: an empty keyring password (LUKS protects it at rest) or one extra prompt per boot.
 - [x] **Username.** Resolved: `omniladder`, set in `roles/laptop-station/default.nix` (`my.autologin.user`).

@@ -1,6 +1,11 @@
 # Sets which program fills each default on the laptop, and the shell aliases that run them.
 # The schema for my.default-apps lives in modules/default-apps.nix.
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 let
   d = config.my.default-apps;
 
@@ -8,7 +13,10 @@ let
   # app launcher is this script, so Super+Space and the waybar launcher button both toggle.
   appLauncherToggle = pkgs.writeShellApplication {
     name = "app-launcher-toggle";
-    runtimeInputs = [ pkgs.procps pkgs.wofi ];
+    runtimeInputs = [
+      pkgs.procps
+      pkgs.wofi
+    ];
     text = ''
       # Match the command line, not the process name: nixpkgs' wofi is a wrapper that runs
       # the real binary as ".wofi-wrapped", so "pkill -x wofi" never matched it.
@@ -21,7 +29,10 @@ let
   # PATH, so hyprlock is a store path, and coreutils is added for hyprlock's date label.
   screenLockCommand = pkgs.writeShellApplication {
     name = "screen-lock";
-    runtimeInputs = [ pkgs.coreutils pkgs.util-linux ];
+    runtimeInputs = [
+      pkgs.coreutils
+      pkgs.util-linux
+    ];
     text = ''
       exec setsid -f ${lib.getExe pkgs.hyprlock}
     '';
@@ -30,13 +41,17 @@ let
   # The waybar power button runs this (see roles/laptop-station/default.nix).
   powerMenuToggle = pkgs.writeShellApplication {
     name = "power-menu-toggle";
-    runtimeInputs = [ pkgs.procps pkgs.wlogout ];
+    runtimeInputs = [
+      pkgs.procps
+      pkgs.wlogout
+    ];
     text = ''
       pkill -x wlogout && exit 0
       exec wlogout
     '';
   };
-in {
+in
+{
   imports = [ ../../modules/default-apps.nix ];
 
   my.default-apps = {

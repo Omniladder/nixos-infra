@@ -5,7 +5,10 @@
     type = lib.types.listOf lib.types.str;
     default = [ ];
     description = "List of users who can manage NetworkManager connections";
-    example = [ "omniladder" "alice" ];
+    example = [
+      "omniladder"
+      "alice"
+    ];
   };
 
   config = {
@@ -16,12 +19,14 @@
     services.resolved.enable = true;
 
     # Fallback DNS servers (Cloudflare and Google)
-    networking.nameservers = [ "1.1.1.1" "8.8.8.8" ];
+    networking.nameservers = [
+      "1.1.1.1"
+      "8.8.8.8"
+    ];
 
     # Allow specified users to manage connections via NetworkManager
-    users.users = lib.attrsets.genAttrs
-      config.my.networking.users
-      (user: { extraGroups = [ "networkmanager" ]; });
+    users.users = lib.attrsets.genAttrs config.my.networking.users (user: {
+      extraGroups = [ "networkmanager" ];
+    });
   };
 }
-

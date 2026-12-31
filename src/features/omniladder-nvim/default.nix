@@ -8,11 +8,17 @@
 #
 # If the checkout is missing (a new machine), activation clones it. An existing checkout is
 # never touched, so pull it by hand. The clone uses https, which needs no key; pushes use ssh.
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   enabled = lib.elem "omniladder-nvim" config.my.features;
   repo = "Omniladder/nvim-config";
-in {
+in
+{
   config = lib.mkIf enabled {
     environment.systemPackages = [
       pkgs.neovim
@@ -36,24 +42,30 @@ in {
     # font the terminal already uses.
     fonts.packages = [ pkgs.nerd-fonts.symbols-only ];
 
-    home-manager.sharedModules = [({ config, lib, ... }:
-      let checkout = "${config.home.homeDirectory}/configs/nvim-config";
-      in {
-        home.file.".config/nvim".source = config.lib.file.mkOutOfStoreSymlink checkout;
+    home-manager.sharedModules = [
+      (
+        { config, lib, ... }:
+        let
+          checkout = "${config.home.homeDirectory}/configs/nvim-config";
+        in
+        {
+          home.file.".config/nvim".source = config.lib.file.mkOutOfStoreSymlink checkout;
 
-        # A failed clone (e.g. no network) only warns; the next switch or boot tries again.
-        home.activation.cloneNvimConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-          if [ ! -e ${lib.escapeShellArg checkout} ]; then
-            if run env GIT_TERMINAL_PROMPT=0 ${pkgs.coreutils}/bin/timeout 60 \
-              ${pkgs.git}/bin/git clone --quiet \
-              --config remote.origin.pushurl=git@github.com:${repo}.git \
-              https://github.com/${repo}.git ${lib.escapeShellArg checkout}; then
-              :
-            else
-              warnEcho "couldn't clone ${repo}; nvim has no config until it is cloned to ${checkout}"
+          # A failed clone (e.g. no network) only warns; the next switch or boot tries again.
+          home.activation.cloneNvimConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+            if [ ! -e ${lib.escapeShellArg checkout} ]; then
+              if run env GIT_TERMINAL_PROMPT=0 ${pkgs.coreutils}/bin/timeout 60 \
+                ${pkgs.git}/bin/git clone --quiet \
+                --config remote.origin.pushurl=git@github.com:${repo}.git \
+                https://github.com/${repo}.git ${lib.escapeShellArg checkout}; then
+                :
+              else
+                warnEcho "couldn't clone ${repo}; nvim has no config until it is cloned to ${checkout}"
+              fi
             fi
-          fi
-        '';
-      })];
+          '';
+        }
+      )
+    ];
   };
 }

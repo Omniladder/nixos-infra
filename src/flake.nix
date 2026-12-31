@@ -1,8 +1,6 @@
 {
   description = "NixOS infrastructure configuration for personal computing fleet";
 
-
-
   inputs = {
     # nixpkgs: the package set and NixOS module system that every host is built from.
     # Tracks nixos-unstable. Other inputs follow this one so the whole fleet
@@ -75,7 +73,8 @@
     };
   };
 
-  outputs = inputs @ { self, flake-parts, ... }:
+  outputs =
+    inputs@{ self, flake-parts, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } {
       # Import flake-parts modules from flake-parts/
       imports = [
@@ -86,16 +85,27 @@
       ];
 
       # Support x86_64-linux (primary) and aarch64-linux (edge cases)
-      systems = [ "x86_64-linux" "aarch64-linux" ];
-
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+      ];
 
       # Per-system outputs (packages, devShell, etc.)
-      perSystem = { config, self', inputs', pkgs, system, ... }: {
-        # Development shell with essential tools
-        _module.args.pkgs = import inputs.nixpkgs {
-          inherit system;
-          config.allowUnfree = true;
+      perSystem =
+        {
+          config,
+          self',
+          inputs',
+          pkgs,
+          system,
+          ...
+        }:
+        {
+          # Development shell with essential tools
+          _module.args.pkgs = import inputs.nixpkgs {
+            inherit system;
+            config.allowUnfree = true;
+          };
         };
-      };
     };
 }

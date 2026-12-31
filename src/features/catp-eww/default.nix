@@ -8,7 +8,12 @@
 # to install. The NixOS-level bits the widget needs (the brightnessctl udev rule,
 # the Nerd Font for the icons) are set here too. The lock button runs
 # my.default-apps.screenLock, the same command as Super+\ (features/sunset-niri).
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   enabled = lib.elem "catp-eww" config.my.features;
   d = config.my.default-apps;
@@ -26,7 +31,9 @@ let
       wireplumber # wpctl
     ];
     # @lockCommand@ is filled in from my.default-apps.screenLock; the lock program is found on PATH.
-    text = builtins.replaceStrings [ "@lockCommand@" ] [ d.screenLock ] (builtins.readFile ./catp-eww.sh);
+    text = builtins.replaceStrings [ "@lockCommand@" ] [ d.screenLock ] (
+      builtins.readFile ./catp-eww.sh
+    );
   };
 
   eww = "${pkgs.eww}/bin/eww";
@@ -45,44 +52,56 @@ let
     done
     wait "$daemon"
   '';
-in {
+in
+{
   config = lib.mkIf enabled {
     # Icons are Nerd Font glyphs, and the config uses "JetBrainsMono Nerd Font".
-    fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono pkgs.font-awesome ];
+    fonts.packages = [
+      pkgs.nerd-fonts.jetbrains-mono
+      pkgs.font-awesome
+    ];
 
     # brightnessctl's udev rule hands the backlight to the "video" group, so the
     # widget can change brightness without root. The user must be in that group
     # (see laptop-station).
     services.udev.packages = [ pkgs.brightnessctl ];
 
-    home-manager.sharedModules = [ ({ config, ... }: {
-      home.packages = [ pkgs.eww catp-eww ];
+    home-manager.sharedModules = [
+      ({ config, ... }: {
+        home.packages = [
+          pkgs.eww
+          catp-eww
+        ];
 
-      xdg.configFile."eww".source = ./eww;
+        xdg.configFile."eww".source = ./eww;
 
-      systemd.user.services.eww-widgets = {
-        Unit = {
-          Description = "Eww desktop widgets (catp-eww)";
-          After = [ "graphical-session.target" ];
-          PartOf = [ "graphical-session.target" ];
-          # The unit file doesn't change when the eww config or fonts do, so
-          # restart the daemon on those changes; it only reads them at start.
-          X-Restart-Triggers = [ "${./eww}" "${pkgs.font-awesome}" ];
+        systemd.user.services.eww-widgets = {
+          Unit = {
+            Description = "Eww desktop widgets (catp-eww)";
+            After = [ "graphical-session.target" ];
+            PartOf = [ "graphical-session.target" ];
+            # The unit file doesn't change when the eww config or fonts do, so
+            # restart the daemon on those changes; it only reads them at start.
+            X-Restart-Triggers = [
+              "${./eww}"
+              "${pkgs.font-awesome}"
+            ];
+          };
+
+          Service = {
+            # The user's profile (home.packages, where catp-eww lives) and the system
+            # profile, in that order.
+            Environment = [
+              "PATH=/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin"
+            ];
+            ExecStart = "${start}";
+            Restart = "on-failure";
+            RestartSec = 2;
+          };
+
+          Install.WantedBy = [ "graphical-session.target" ];
         };
-
-        Service = {
-          # The user's profile (home.packages, where catp-eww lives) and the system
-          # profile, in that order.
-          Environment = [
-            "PATH=/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin"
-          ];
-          ExecStart = "${start}";
-          Restart = "on-failure";
-          RestartSec = 2;
-        };
-
-        Install.WantedBy = [ "graphical-session.target" ];
-      };
-    }) ];
+      })
+    ];
   };
 }

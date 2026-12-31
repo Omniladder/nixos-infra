@@ -7,9 +7,16 @@
 # The role decides which key opens it (roles/laptop-station/set-default-apps.nix).
 #
 # Turns on when "catp-nautilus" is in my.features.
-{ config, lib, pkgs, ... }:
-let enabled = lib.elem "catp-nautilus" config.my.features;
-in {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  enabled = lib.elem "catp-nautilus" config.my.features;
+in
+{
   config = lib.mkIf enabled {
     environment.systemPackages = [ pkgs.nautilus ];
 

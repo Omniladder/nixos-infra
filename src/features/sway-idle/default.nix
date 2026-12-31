@@ -13,13 +13,19 @@
 # The swayidle service has only bash on its PATH, so both commands must be full store paths.
 #
 # Turns on when "sway-idle" is in my.features.
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   cfg = config.my.sway-idle;
   d = config.my.default-apps;
   enabled = lib.elem "sway-idle" config.my.features;
 
-in {
+in
+{
   options.my.sway-idle.displayOffCommand = lib.mkOption {
     type = lib.types.nullOr lib.types.str;
     default = null;
@@ -28,24 +34,35 @@ in {
   };
 
   config = lib.mkIf enabled {
-    home-manager.sharedModules = [{
-      services.swayidle = {
-        enable = true;
-        # Drops home-manager's default "-w" (wait for each command), so a lock command that runs
-        # until unlock can't hold back display-off and suspend.
-        extraArgs = [ ];
-        timeouts =
-          [ { timeout = 300; command = d.screenLock; } ]
+    home-manager.sharedModules = [
+      {
+        services.swayidle = {
+          enable = true;
+          # Drops home-manager's default "-w" (wait for each command), so a lock command that runs
+          # until unlock can't hold back display-off and suspend.
+          extraArgs = [ ];
+          timeouts = [
+            {
+              timeout = 300;
+              command = d.screenLock;
+            }
+          ]
           ++ lib.optional (cfg.displayOffCommand != null) {
             timeout = 600;
             command = cfg.displayOffCommand;
           }
-          ++ [ { timeout = 1800; command = "${pkgs.systemd}/bin/systemctl suspend"; } ];
-        events = {
-          before-sleep = d.screenLock;
-          lock = d.screenLock;
+          ++ [
+            {
+              timeout = 1800;
+              command = "${pkgs.systemd}/bin/systemctl suspend";
+            }
+          ];
+          events = {
+            before-sleep = d.screenLock;
+            lock = d.screenLock;
+          };
         };
-      };
-    }];
+      }
+    ];
   };
 }

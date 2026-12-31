@@ -1,6 +1,11 @@
 # catp-sddm: SDDM login screen (Wayland) with the Catppuccin Mocha theme, mauve accent.
 # Turns on when "catp-sddm" is in my.features.
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   enabled = lib.elem "catp-sddm" config.my.features;
 
@@ -10,7 +15,8 @@ let
     accent = "mauve";
     loginBackground = true;
   };
-in {
+in
+{
   config = lib.mkIf enabled {
     services.displayManager = {
       sddm = {

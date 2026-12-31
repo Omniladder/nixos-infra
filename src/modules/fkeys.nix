@@ -7,7 +7,12 @@
 #
 # Which physical key sends which XF86 keysym is hardware-specific. Check with wev
 # on the niri session and adjust the list below if a key does the wrong thing.
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   cfg = config.my.fkeys;
 
@@ -23,7 +28,9 @@ let
   };
 
   # One bind: the keysym runs "fkeys <action>". allow-when-locked so they work on the lock screen.
-  key = keysym: action: "XF86${keysym} allow-when-locked=true { spawn \"${fkeys}/bin/fkeys\" \"${action}\"; }";
+  key =
+    keysym: action:
+    "XF86${keysym} allow-when-locked=true { spawn \"${fkeys}/bin/fkeys\" \"${action}\"; }";
 
   binds = lib.concatStringsSep "\n    " [
     (key "AudioRaiseVolume" "volume-up")
@@ -39,7 +46,8 @@ let
     (key "AudioPrev" "media-prev")
     (key "AudioStop" "media-stop")
   ];
-in {
+in
+{
   options.my.fkeys.enable = lib.mkEnableOption "Fn-row keys (volume, mic, brightness, kbd backlight, media) on niri";
 
   config = lib.mkIf cfg.enable {

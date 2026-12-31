@@ -4,8 +4,10 @@
 # so machines that use agenix need this feature. The firewall stays closed: open it only when
 # remote access is needed.
 { config, lib, ... }:
-let enabled = lib.elem "private-ssh" config.my.features;
-in {
+let
+  enabled = lib.elem "private-ssh" config.my.features;
+in
+{
   config = lib.mkIf enabled {
     services.openssh = {
       enable = true;

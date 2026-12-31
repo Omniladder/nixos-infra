@@ -12,12 +12,18 @@
 #
 # Roles turn it on with my.hyperKeys.enable = true. The binds are added to niri through
 # my.niri.extraBinds (declared in features/sunset-niri, so that feature must be on too).
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   cfg = config.my.hyperKeys;
 
   # One bind: Hyper plus the key types the given key with wtype.
-  bind = key: target: "Mod3+${key} repeat=true { spawn \"${pkgs.wtype}/bin/wtype\" \"-k\" \"${target}\"; }";
+  bind =
+    key: target: "Mod3+${key} repeat=true { spawn \"${pkgs.wtype}/bin/wtype\" \"-k\" \"${target}\"; }";
 
   binds = lib.concatStringsSep "\n    " [
     (bind "J" "Page_Down")
@@ -29,7 +35,8 @@ let
     (bind "Left" "Home")
     (bind "Right" "End")
   ];
-in {
+in
+{
   options.my.hyperKeys.enable = lib.mkEnableOption "Hyper (Caps Lock) H/J/K/L and arrow keys as Home, End, Page Down and Page Up on niri";
 
   config = lib.mkIf cfg.enable {
