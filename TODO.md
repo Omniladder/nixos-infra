@@ -161,6 +161,45 @@ Need to inventory current Proxmox VMs/containers to size the homelab migration:
 
 ---
 
+## Laptop Follow-ups (2026-12-31)
+
+Items from a review of the laptop. Each has a recommended decision; none is built yet. Mark a
+decision as made by changing "Recommended" to "Decided" and noting it in the Decision Log.
+
+**Fixes first**
+- [ ] **Polkit agent.** No agent runs, so graphical apps cannot ask for a password.
+  Recommended: run `polkit-gnome` as a user systemd service from `sunset-niri`.
+- [ ] **Eww red screen.** Lock button goes red and needs a power-button hold; other lock paths work.
+  Current fix (untested): `screenLock` wrapper in `set-default-apps.nix` starts hyprlock with
+  `setsid -f`, and all lock paths use it. Recheck: click the eww lock button and read
+  `journalctl --user -b` and `eww logs` right after. Not a decided fix until that test passes.
+
+**Dev feature and Neovim**
+- [ ] **`omniladder-dev` feature.** Recommended: build it as proposed: direnv + nix-direnv, nix-ld,
+  podman with `dockerCompat`, gcc, tree-sitter, gh, lazygit, fd, just, nixd. This also closes the
+  Phase 1 "Dev feature" item. Language toolchains stay out until a week of use shows what is needed.
+- [ ] **Neovim edit loop.** Recommended: `mkOutOfStoreSymlink` to a local checkout, laptop only
+  (same pattern as nirimon). Edits apply on nvim restart with no commit or switch.
+- [ ] **Treesitter.** `auto_install`, `highlight`, `indent` and `foldexpr` do not match the current
+  plugin. Recommended: update them to the current API, and get a C compiler from the dev feature.
+
+**Daily convenience** (pick each; "Recommended" is the default if you do nothing)
+- [ ] **File explorer.** Recommended: `fileExplorer = "wezterm start yazi"`, so Super+E works.
+- [ ] **Editor.** Recommended: nvim for `$EDITOR` and Super+D. Keep VS Code installed but unbound.
+- [ ] **Clipboard history** (cliphist into wofi). Recommended: defer until the lack is felt.
+- [ ] **Wi-Fi indicator.** Recommended: a network module in `catp-waybar`.
+- [ ] **Dark mode.** Recommended: set `color-scheme = prefer-dark` through home-manager dconf.
+- [ ] **tmux.** Recommended: mouse on, scrollback raised from 2,000 to 50,000 lines.
+- [ ] **Snapshots.** Recommended: `btrbk` on `@home` with local snapshots only. This is protection
+  against mistakes, not a backup. Off-site backup stays in Phase 9.
+
+**Docs**
+- [ ] **Trim docs.** Recommended: keep docs for built machines (vivobook). Mark unbuilt machines
+  (homelab, router, edge, desktop) as "planned" in one place, not spread across files. Fix any
+  line that says notifications are running.
+
+---
+
 ## Build Roadmap
 
 ### Core Phases (Required)

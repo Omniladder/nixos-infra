@@ -101,7 +101,6 @@
 
   # Idle handling (features/sway-idle): lock with the same command as Super+\, and turn the
   # displays off with niri after 10 minutes idle.
-  my.sway-idle.lockCommand = config.my.default-apps.screenLock;
   my.sway-idle.displayOffCommand = "niri msg action power-off-monitors";
 
   # The waybar power button opens the power menu (features/catp-wlogout).

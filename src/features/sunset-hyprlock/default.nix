@@ -46,17 +46,14 @@ in
               ignore_empty_input = true;
             };
 
+            # hyprlock 0.9 takes animation = <name>, <on>, <speed>, <bezier> lines (no sub-sections).
             animations = {
               enabled = true;
               bezier = "easeOutQuint, 0.23, 1, 0.32, 1";
-              fade_in = {
-                duration = 300;
-                bezier = "easeOutQuint";
-              };
-              fade_out = {
-                duration = 300;
-                bezier = "easeOutQuint";
-              };
+              animation = [
+                "fadeIn, 1, 3, easeOutQuint"
+                "fadeOut, 1, 3, easeOutQuint"
+              ];
             };
 
             background = [
@@ -122,7 +119,6 @@ in
                 fail_color = red;
                 capslock_color = lavender;
                 fail_text = "<i>$FAIL ($ATTEMPTS)</i>";
-                fail_transition = 300;
                 placeholder_text = "<span foreground=\"##8F676C\"><i>Password</i></span>";
                 fade_on_empty = false;
                 dots_center = true;

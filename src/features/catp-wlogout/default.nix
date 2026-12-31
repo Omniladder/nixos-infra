@@ -5,7 +5,7 @@
 # wlogout is only the screen. Nothing here opens it: the role points my.default-apps.powerMenu
 # at a command that runs it (laptop-station toggles it, and the waybar power button runs it).
 # The buttons call commands by name from PATH:
-#   lock      hyprlock (features/sunset-hyprlock)
+#   lock      my.default-apps.screenLock
 #   logout    niri msg action quit (the niri session)
 #   suspend, hibernate, shutdown, reboot   systemctl (systemd)
 # A missing command just does nothing when its button is pressed.
@@ -16,12 +16,13 @@
 { config, lib, pkgs, ... }:
 let
   enabled = lib.elem "catp-wlogout" config.my.features;
+  d = config.my.default-apps;
 
   # One block per button, in the order they show. Labels double as the CSS ids below.
   layout = ''
     {
         "label" : "lock",
-        "action" : "hyprlock",
+        "action" : "${d.screenLock}",
         "text" : "Lock",
         "keybind" : "l"
     }

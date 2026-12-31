@@ -5,9 +5,10 @@
 # eww does not log an error on every interval. Setters and power actions exit
 # non-zero on failure.
 #
-# The runtime tools (coreutils, curl, jq, wireplumber, brightnessctl, swaylock,
-# systemd) are added by writeShellApplication in default.nix, so this script does
-# not depend on what else the host has installed.
+# The runtime tools (coreutils, curl, jq, wireplumber, brightnessctl, systemd)
+# are added by writeShellApplication in default.nix, so this script does not
+# depend on what else the host has installed. The lock command is filled in from
+# my.default-apps.screenLock (@lockCommand@ below).
 
 state_dir="${XDG_RUNTIME_DIR:-/tmp}"
 cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/catp-eww"
@@ -304,7 +305,7 @@ case "${1:-}" in
   volume) volume_get ;;
   set-brightness) set_brightness "${2:-}" ;;
   set-volume) set_volume "${2:-}" ;;
-  lock) exec swaylock -f ;;
+  lock) exec @lockCommand@ ;;
   logout) loginctl kill-user "$(id -un)" ;;
   reboot) systemctl reboot ;;
   shutdown) systemctl poweroff ;;

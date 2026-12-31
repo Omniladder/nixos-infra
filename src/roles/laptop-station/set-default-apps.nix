@@ -14,6 +14,15 @@ let
       exec wofi --show drun
     '';
   };
+  # Locks the screen. It starts hyprlock in its own session (setsid -f), so the lock is not a
+  # child of the caller. Super+\ and the eww lock button both run this, so they behave the same.
+  screenLockCommand = pkgs.writeShellApplication {
+    name = "screen-lock";
+    runtimeInputs = [ pkgs.util-linux ];
+    text = ''
+      exec setsid -f hyprlock
+    '';
+  };
   # Toggles the power menu the same way: a running wlogout is closed, otherwise it is opened.
   # The waybar power button runs this (see roles/laptop-station/default.nix).
   powerMenuToggle = pkgs.writeShellApplication {
@@ -32,7 +41,7 @@ in {
     terminal = "wezterm";
     editor = "code";
     appLauncher = lib.getExe appLauncherToggle;
-    screenLock = "hyprlock";
+    screenLock = lib.getExe screenLockCommand;
     powerMenu = lib.getExe powerMenuToggle;
     # Notifications (features/catp-swaync): the toggle opens or closes the notification center,
     # and the status command feeds the waybar bell.
