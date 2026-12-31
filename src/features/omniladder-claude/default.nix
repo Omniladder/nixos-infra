@@ -21,8 +21,15 @@
 # inline/scrolling) and "fullscreen" (alternate-screen, flicker-free). This
 # pins it to fullscreen via the "tui" key in the user settings file
 # (~/.claude/settings.json), instead of leaving it on the auto-detected default.
+#
+# That user settings file is a symlink to settings.json here (not a copy in the Nix
+# store), so changes made in Claude Code (e.g. /config, /model) save straight into this
+# repo, with no switch. The path is the laptop's checkout; the file must be committed for
+# the repo to rebuild elsewhere. Never put secrets (e.g. API keys under "env") in it.
 { config, lib, pkgs, inputs, ... }:
-let enabled = lib.elem "omniladder-claude" config.my.features;
+let
+  enabled = lib.elem "omniladder-claude" config.my.features;
+  settingsPath = "/home/omniladder/nixos-infra/src/features/omniladder-claude/settings.json";
 in {
   config = lib.mkIf enabled {
     nixpkgs.overlays = [ inputs.claude-code.overlays.default ];
@@ -34,8 +41,9 @@ in {
       };
     };
 
-    home-manager.sharedModules = [{
-      home.file.".claude/settings.json".text = builtins.toJSON { tui = "fullscreen"; };
-    }];
+    home-manager.sharedModules = [({ config, ... }: {
+      home.file.".claude/settings.json".source =
+        config.lib.file.mkOutOfStoreSymlink settingsPath;
+    })];
   };
 }
