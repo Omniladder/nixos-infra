@@ -1,7 +1,8 @@
 # catp-grub: GRUB as the boot loader (UEFI, ESP at /boot) with the catp theme.
 # Turns on when "catp-grub" is in my.features.
 #
-# The theme directory (theme/: theme.txt, fonts, images, icons) is built from this folder.
+# The theme directory (theme/: theme.txt, fonts, images, icons) is built from this folder, plus
+# JetBrains Mono converted to GRUB's font format at the sizes and weights theme.txt uses.
 {
   config,
   lib,
@@ -14,6 +15,14 @@ let
   theme = pkgs.runCommand "catp-grub" { } ''
     cp -r ${./theme} $out
     chmod -R u+w $out
+    mkfont() {
+      ${pkgs.grub2_efi}/bin/grub-mkfont --size "$2" --name "JetBrains Mono" \
+        --output "$out/jetbrains-mono-$2.pf2" \
+        "${pkgs.jetbrains-mono}/share/fonts/truetype/JetBrainsMono-$1.ttf"
+    }
+    mkfont Regular 18
+    # GRUB fonts have no anti-aliasing, so the menu uses a larger, heavier cut to look smoother.
+    mkfont Medium 24
   '';
 in
 {
@@ -24,9 +33,11 @@ in
       efiSupport = true;
       device = "nodev";
       useOSProber = true;
+      # Ask for the panel's native mode first, so the firmware does not scale the menu.
+      gfxmodeEfi = "1920x1080,auto";
       inherit theme;
       extraEntries = ''
-        menuentry "   UEFI Firmware Settings" {
+        menuentry "UEFI Firmware Settings" --class efi {
           fwsetup
         }
       '';

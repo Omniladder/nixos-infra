@@ -162,6 +162,16 @@
     enable = true;
   };
 
+  # Log in automatically at boot; the LUKS passphrase already guards a powered-off laptop.
+  # relogin = false: this happens once per boot, so logging out shows the SDDM login screen.
+  services.displayManager = {
+    autoLogin = {
+      enable = true;
+      user = "omniladder";
+    };
+    sddm.autoLogin.relogin = false;
+  };
+
   # Grant NetworkManager permissions to omniladder
   my.networking.users = [ "omniladder" ];
 

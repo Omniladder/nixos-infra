@@ -1,51 +1,68 @@
-# GRUB2 gfxmenu pop theme, based and inspired by Vimix and Dracula grub themes
-# Designed for any resolution
+# catp-grub theme: the cat sits on the menu panel, Catppuccin Mocha colors.
+# Drawn for 1920x1080. Positions are percentages, so other sizes keep the layout.
 
-# Global Property
-title-text: "Grub: Select OS to Boot"
-title-color: "#CDD6F4"
-title-font: "Rubik Regular 22"
-desktop-image: "grub.png"
+title-text: ""
+desktop-image: "background.png"
 desktop-image-scale-method: "stretch"
-desktop-color: "#1E1E2E"
-terminal-font: "Unifont Regular 16"
+desktop-color: "#131020"
+terminal-font: "JetBrains Mono Regular 18"
 terminal-left: "0"
 terminal-top: "0"
 terminal-width: "100%"
 terminal-height: "100%"
 terminal-border: "0"
 
-
-# Show the boot menu
+# The panel. Its top edge (43%) is where the cat in background.png sits.
 + boot_menu {
-  left = 50%-240
-  top = 15%
-  width = 480
+  left = 50%-520
+  top = 43%
+  width = 1040
   height = 30%
-  item_font = "Unifont Regular 16"
+  menu_pixmap_style = "menu_*.png"
+  item_font = "JetBrains Mono Regular 24"
   item_color = "#CDD6F4"
-  selected_item_color = "#CDD6F4"
+  selected_item_font = "JetBrains Mono Regular 24"
+  selected_item_color = "#F5E0DC"
+  selected_item_pixmap_style = "highlight_*.png"
   icon_width = 32
   icon_height = 32
-  item_icon_space = 20
-  item_height = 36
-  item_padding = 5
-  item_spacing = 10
-  selected_item_pixmap_style = "select_*.png"
-  background_color = "#CDD6F4"
-   menu_pixmap_style = "16x16Background.png"
-   border_color = "#CDD6F4"
-   border_width = 10
+  item_icon_space = 18
+  item_height = 48
+  item_padding = 0
+  item_spacing = 12
+  scrollbar = false
 }
 
-
-# Show a countdown message using the label component
-+ label {
-  top = 87%
-  left = 35%
-  width = 30%
-  align = "center"
+# Countdown: a thin bar as wide as the panel, with the seconds under it. GRUB makes a bar at least
+# 28 pixels tall, so the images are that tall and draw a 6 pixel line in the middle.
++ progress_bar {
   id = "__timeout__"
+  left = 50%-520
+  top = 75%
+  width = 1040
+  height = 28
+  show_text = false
+  bar_style = "bar_*.png"
+  highlight_style = "bar_fill_*.png"
+}
+
++ label {
+  id = "__timeout__"
+  left = 50%-520
+  top = 78%
+  width = 1040
+  align = "center"
+  font = "JetBrains Mono Regular 18"
+  color = "#A6ADC8"
   text = "Booting in %d seconds"
-  color = "#CDD6F4"
+}
+
++ label {
+  left = 0
+  top = 94%
+  width = 100%
+  align = "center"
+  font = "JetBrains Mono Regular 18"
+  color = "#6C7086"
+  text = "↑ ↓ select    enter boot    e edit    c console"
 }
