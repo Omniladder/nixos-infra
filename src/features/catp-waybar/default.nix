@@ -75,8 +75,8 @@ let
       return-type = "json";
       interval = 2;
       on-click = "${exe} volume mute";
-      on-scroll-up = "${exe} volume down";
-      on-scroll-down = "${exe} volume up";
+      on-scroll-up = "${exe} volume up";
+      on-scroll-down = "${exe} volume down";
       tooltip = false;
     };
 
@@ -84,8 +84,33 @@ let
       exec = "${exe} brightness";
       return-type = "json";
       interval = 5;
-      on-scroll-up = "${exe} brightness down";
-      on-scroll-down = "${exe} brightness up";
+      on-scroll-up = "${exe} brightness up";
+      on-scroll-down = "${exe} brightness down";
+      tooltip = false;
+    };
+
+    # The bell: icon follows swaync's "alt" state (bell, or crossed bell in do-not-disturb). The
+    # count swaync sends is left out on purpose. The commands come from my.default-apps (set by the
+    # role), so this module does not depend on the notification feature.
+    "custom/notifications" = {
+      exec = d.notificationStatus;
+      return-type = "json";
+      escape = true;
+      # {text} is swaync's count of waiting notifications, shown after the icon. Named fields only:
+      # mixing a bare {} with {icon} makes waybar's formatter fail and the bell disappears.
+      format = "{icon} {text}";
+      format-icons = {
+        default = "🔔";
+        none = "🔔";
+        notification = "🔔";
+        inhibited-none = "🔔";
+        inhibited-notification = "🔔";
+        dnd-none = "🔕";
+        dnd-notification = "🔕";
+        dnd-inhibited-none = "🔕";
+        dnd-inhibited-notification = "🔕";
+      };
+      on-click = d.notificationCenter;
       tooltip = false;
     };
 
@@ -110,9 +135,12 @@ let
   };
 
   leftModules = lib.optional hasLauncher "custom/launcher" ++ [ "custom/output" "niri/workspaces" ];
+  hasNotifications = d.notificationStatus != null && d.notificationCenter != null;
+
   rightModules = [
     "custom/brightness"
     "custom/volume"
+  ] ++ lib.optional hasNotifications "custom/notifications" ++ [
     "battery"
     "custom/power"
   ];
@@ -124,8 +152,8 @@ in {
   };
 
   config = lib.mkIf enabled {
-    # Icons are Nerd Font glyphs; the bar uses "JetBrainsMono Nerd Font".
-    fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
+    # Text uses "JetBrainsMono Nerd Font"; the bell's emoji icon needs a colour emoji font.
+    fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono pkgs.noto-fonts-color-emoji ];
 
     # brightnessctl's udev rule hands the backlight to the "video" group, so the bar can
     # change brightness without root. The user must be in that group (see laptop-station).

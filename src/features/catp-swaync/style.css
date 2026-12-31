@@ -1,0 +1,148 @@
+/* Catppuccin Mocha, matched to the rofi, eww and niri configs.
+   Loaded on top of swaync's stock CSS (cssPriority = "application"), so this only holds overrides. */
+
+:root {
+  --blue: #89b4fa;
+  --red: #f38ba8;
+  --subtext0: #a6adc8;
+  --surface0: #313244;
+  --surface1: #45475a;
+  --base: #1e1e2e;
+  --crust: #11111b;
+
+  --cc-bg: rgba(17, 17, 27, 0.94);
+  --noti-bg: 30, 30, 46;
+  --noti-bg-alpha: 0.96;
+  --noti-bg-darker: #181825;
+  --noti-bg-hover: #313244;
+  --noti-bg-focus: rgba(49, 50, 68, 0.5);
+  --noti-border-color: rgba(137, 180, 250, 0.35);
+  --noti-close-bg: #45475a;
+  --noti-close-bg-hover: #f38ba8;
+  --text-color: #cdd6f4;
+  --text-color-disabled: #6c7086;
+  --bg-selected: #89b4fa;
+
+  --border: 2px solid var(--noti-border-color);
+  --border-radius: 12px;
+  --notification-shadow: none;
+  --notification-icon-size: 44px;
+  --notification-group-icon-size: 20px;
+  --font-size-summary: 14px;
+  --font-size-body: 13px;
+}
+
+* {
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+}
+
+/* Cards */
+.notification-row .notification-background .notification .notification-default-action {
+  padding: 10px;
+}
+
+.notification-row .notification-background .notification .image {
+  border-radius: 8px;
+  margin-right: 12px;
+}
+
+.notification-row .notification-background .notification .time {
+  font-size: 11px;
+  font-weight: normal;
+  color: var(--subtext0);
+}
+
+.notification-row .notification-background .notification .body {
+  color: var(--subtext0);
+}
+
+.notification-row .notification-background .notification.low {
+  border-color: var(--surface1);
+}
+
+.notification-row .notification-background .notification.critical {
+  border-color: var(--red);
+}
+
+.notification-row .notification-background .notification.critical .summary {
+  color: var(--red);
+}
+
+.notification-action > button {
+  background: var(--surface0);
+}
+
+.notification-action > button:hover {
+  background: var(--blue);
+  color: var(--crust);
+}
+
+.close-button:hover {
+  color: var(--crust);
+}
+
+.notification progressbar trough {
+  background: var(--surface0);
+}
+
+.notification progressbar progress {
+  background: var(--blue);
+}
+
+/* History panel */
+.control-center {
+  border: 2px solid var(--noti-border-color);
+  border-radius: 20px;
+}
+
+.notification-group-headers .notification-group-header {
+  font-size: 13px;
+  color: var(--blue);
+}
+
+.widget-title > label {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--blue);
+}
+
+.widget-title > button {
+  font-size: 12px;
+  background: var(--surface0);
+  color: var(--text-color);
+}
+
+.widget-title > button:hover {
+  background: var(--red);
+  color: var(--crust);
+}
+
+.widget-dnd label {
+  font-size: 13px;
+  color: var(--subtext0);
+}
+
+.widget-dnd switch {
+  background: var(--surface0);
+}
+
+.widget-dnd switch:checked {
+  background: var(--blue);
+}
+
+/* Keyboard focus: light up the card's border, not a square behind it */
+.notification-row:focus,
+.notification-group:focus {
+  background: transparent;
+}
+
+.notification-row:focus .notification-background .notification:not(.critical),
+.notification-group:focus .notification-row .notification-background .notification:not(.critical) {
+  border-color: var(--blue);
+}
+
+/* Line popups up with the 16px niri gaps */
+.floating-notifications {
+  margin-top: 10px;
+  margin-right: 4px;
+}

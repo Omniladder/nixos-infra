@@ -299,10 +299,8 @@ spawn-at-startup "awww" "img" "--namespace" "niri" "@wallpaper@" "--transition-t
 spawn-at-startup "awww-daemon" "--namespace" "overview"
 spawn-at-startup "awww" "img" "--namespace" "overview" "@overviewWallpaper@" "--transition-type" "none"
 
-// Notification daemon; audio-cycle-output (leader+Shift+A) uses it to show
-// which output it switched to.
-// Disabled for now -- notifications are off.
-//spawn-at-startup "mako"
+// Notifications (swaync, features/catp-swaync) start as a systemd user service with the
+// graphical session, so there is no spawn line here.
 
 
 // Lock the screen as soon as the session starts. LUKS guards the disk; this lock screen is the login.

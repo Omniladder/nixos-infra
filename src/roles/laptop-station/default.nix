@@ -27,6 +27,7 @@
     ../../features/omniladder-claude  # Claude Code CLI (via claude-code-nix, not nixpkgs) + TUI preference (fullscreen)
     ../../features/catp-eww           # eww desktop widget (stats panel + power buttons)
     ../../features/catp-waybar        # top bar (launcher, workspaces, clock, volume, brightness, network, battery)
+    ../../features/catp-swaync        # notification daemon + center (swaync) in the catp theme
     ../../features/catp-sddm          # SDDM login screen + catp theme
     ../../features/displaylink        # DisplayLink USB display driver (needs the zip in the store; see the feature)
     ../../features/omniladder-nirimon # nirimon niri monitor layout TUI, personal (omniladder user only)
@@ -54,6 +55,7 @@
     pkgs.spotify
     pkgs.spotify-player
     pkgs.bluetuith
+    pkgs.wiremix         # TUI sound mixer: pick the output device (PipeWire)
     pkgs.vesktop
     pkgs.fastfetch
     # wpctl and brightnessctl are also used by the niri volume/brightness binds.
@@ -88,6 +90,7 @@
     "omniladder-claude"
     "catp-eww"
     "catp-waybar"
+    "catp-swaync"
     "catp-sddm"
     "displaylink"
     "omniladder-nirimon"

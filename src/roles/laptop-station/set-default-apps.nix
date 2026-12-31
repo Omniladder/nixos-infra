@@ -34,5 +34,9 @@ in {
     appLauncher = lib.getExe appLauncherToggle;
     screenLock = "hyprlock";
     powerMenu = lib.getExe powerMenuToggle;
+    # Notifications (features/catp-swaync): the toggle opens or closes the notification center,
+    # and the status command feeds the waybar bell.
+    notificationCenter = "swaync-client --toggle-panel --skip-wait";
+    notificationStatus = "swaync-client --subscribe-waybar --skip-wait";
   };
 }

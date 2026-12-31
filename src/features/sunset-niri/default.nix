@@ -37,6 +37,7 @@ let
     (bind "E" "File Explorer" d.fileExplorer)
     (bind "D" "Editor" d.editor)
     (bind "Backslash" "Lock Screen" d.screenLock)
+    (bind "N" "Notifications" d.notificationCenter)
   ] ++ map (n: bind (toString n) "Default App ${toString n}" d."default${toString n}")
     (lib.range 0 9)));
 
