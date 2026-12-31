@@ -79,6 +79,7 @@
       # Import flake-parts modules from flake-parts/
       imports = [
         ./flake-parts/devshell.nix
+        ./flake-parts/language-shells.nix
         ./flake-parts/formatter.nix
         ./flake-parts/checks.nix
         ./flake-parts/machines.nix

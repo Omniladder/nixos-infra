@@ -9,6 +9,11 @@
 let
   d = config.my.default-apps;
 
+  # For the aliases: they are typed in a terminal, so a terminal program runs right there instead
+  # of in a new window. Leaves other commands, and null, as they are.
+  inTerminal =
+    command: if command == null then null else lib.removePrefix "${d.terminal} start " command;
+
   # Toggles the app launcher: a running wofi is closed, otherwise it is opened. The default
   # app launcher is this script, so Super+Space and the waybar launcher button both toggle.
   appLauncherToggle = pkgs.writeShellApplication {
@@ -59,8 +64,15 @@ in
     terminal = "wezterm";
     # yazi runs in a terminal, so this opens a new wezterm window with it.
     fileExplorer = "wezterm start yazi";
-    default1 = "nautilus --new-window"; # backup file explorer (Super+1)
-    editor = "code";
+    editor = "wezterm start nvim"; # also a terminal program, so the same as yazi
+
+    # Backups, for when the default above is broken or does not fit.
+    browser2 = "chromium";
+    terminal2 = "alacritty";
+    fileExplorer2 = "nautilus --new-window";
+    editor2 = "code";
+    default1 = d.fileExplorer2; # Super+1
+
     appLauncher = lib.getExe appLauncherToggle;
     screenLock = lib.getExe screenLockCommand;
     powerMenu = lib.getExe powerMenuToggle;
@@ -75,12 +87,18 @@ in
   environment.shellAliases = lib.filterAttrs (_: command: command != null) {
     browser = d.browser;
     terminal = d.terminal;
-    files = d.fileExplorer;
-    edit = d.editor;
+    files = inTerminal d.fileExplorer;
+    edit = inTerminal d.editor;
     launcher = d.appLauncher;
     lock = d.screenLock;
     power = d.powerMenu;
     notifications = d.notificationCenter;
+
+    # Backups: the same name with a 2.
+    browser2 = d.browser2;
+    terminal2 = d.terminal2;
+    files2 = inTerminal d.fileExplorer2;
+    edit2 = inTerminal d.editor2;
   };
 
   # Makes the file explorer above the one that opens folders for other apps (xdg-open and "open

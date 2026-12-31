@@ -20,6 +20,7 @@ in
       gds = "git diff --staged"; # what the next commit will contain
       ga = "git add";
       gaa = "git add --all";
+      gcl = "git clone";
       gcm = "git commit -m";
       gp = "git push";
       gpl = "git pull";
@@ -45,6 +46,7 @@ in
             "result"
             "result-*"
             ".direnv"
+            ".envrc" # points at this machine's nixos-infra; commit one with git add -f
 
             # Vim/Neovim
             "*.swp"

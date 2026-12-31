@@ -167,6 +167,7 @@ This repository has comprehensive documentation:
 
 Hosts are defined in `src/flake-parts/machines.nix`. The other outputs are flake-parts modules under `src/flake-parts/`, all loaded from the `imports` list in `src/flake.nix`:
 - `devshell.nix` - Defines development environment
+- `language-shells.nix` - One dev shell per `src/packaging/` folder (`nix develop .#py`), read from the bundle itself
 - `formatter.nix` - Defines code formatter (nixfmt)
 - `checks.nix` - Defines tests and lints
 
@@ -175,6 +176,7 @@ Hosts are defined in `src/flake-parts/machines.nix`. The other outputs are flake
 - Adding a dev tool? Edit `src/flake-parts/devshell.nix`
 - Adding a test? Edit `src/flake-parts/checks.nix`
 - Adding a shared system setup (users, etc.)? Add a file to `src/modules/`
+- Adding a bundle of tools for one kind of work (e.g. Python)? Add `src/packaging/<name>/default.nix`
 - Adding a custom package? Add it under `packages/`
 
 ### Import-Tree Auto-Discovery (planned, not in use)

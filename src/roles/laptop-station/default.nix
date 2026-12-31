@@ -11,15 +11,13 @@
     ../../features/sunset-niri # niri desktop, sunset-wallpaper theme
     ../../features/private-ssh # OpenSSH host key for agenix
     ../../features/omniladder-git # git version control system
-    ../../features/catp-firefox # web browser
     ../../features/catp-alacritty # terminal (secondary)
-    ../../features/omniladder-vscode # editor (VS Code; unfree, so allowUnfree is set here)
-    ../../features/catp-chromium # web browser (secondary)
+    ../../features/omniladder-vscode # editor (secondary; VS Code, unfree, so allowUnfree is set here)
     ../../features/catp-wezterm # terminal
     ../../features/catp-tmux # terminal multiplexer
     ../../features/catp-yazi # file explorer
     ../../features/catp-nautilus # backup file explorer, graphical
-    ../../features/omniladder-nvim # editor (secondary)
+    ../../features/omniladder-nvim # editor (default, see set-default-apps.nix)
     ../../features/omniladder-zsh # login shell
     ../../features/sunset-wofi # app launcher (Super+Space)
     ../../features/sunset-hyprlock # lock screen (hyprlock) in the sunset theme
@@ -33,6 +31,8 @@
     ../../features/catp-swaync # notification daemon + center (swaync) in the catp theme
     ../../features/catp-sddm # SDDM login screen + catp theme
     ../../features/displaylink # DisplayLink USB display driver (needs the zip in the store; see the feature)
+    ../../features/direnv # enters a project's dev shell on cd; use-py etc. set it up
+    ../../features/podman # containers (podman, plus docker as an alias)
     ../../features/omniladder-nirimon # nirimon niri monitor layout TUI, personal (omniladder user only)
     ../../hosts/options.nix # schema for my.hardware.*
     ../../modules/omniladder.nix # the omniladder user
@@ -55,6 +55,8 @@
   # feature above).
   environment.systemPackages = [
     pkgs.wl-clipboard
+    pkgs.firefox # web browser (default, see set-default-apps.nix)
+    pkgs.chromium # web browser (secondary)
     pkgs.spotify
     pkgs.spotify-player
     pkgs.bluetuith
@@ -101,10 +103,8 @@
     "sunset-niri"
     "private-ssh"
     "omniladder-git"
-    "catp-firefox"
     "catp-alacritty"
     "omniladder-vscode"
-    "catp-chromium"
     "catp-wezterm"
     "catp-tmux"
     "catp-yazi"
@@ -123,6 +123,8 @@
     "catp-qt"
     "catp-sddm"
     "displaylink"
+    "direnv"
+    "podman"
     "omniladder-nirimon"
   ];
 

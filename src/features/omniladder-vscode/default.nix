@@ -1,4 +1,4 @@
-# omniladder-vscode feature: vscode, the editor (VS Code; unfree, so allowUnfree is set here) from my.default-apps.
+# omniladder-vscode feature: vscode, the secondary editor (VS Code; unfree, so allowUnfree is set here).
 # Turns on when "omniladder-vscode" is in my.features.
 {
   config,

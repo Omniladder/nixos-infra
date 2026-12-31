@@ -1,4 +1,4 @@
-# omniladder-nvim feature: neovim, the editor (secondary) from my.default-apps.
+# omniladder-nvim feature: neovim, the editor from my.default-apps.
 # Turns on when "omniladder-nvim" is in my.features.
 #
 # ~/.config/nvim is a symlink to a local git checkout, ~/configs/nvim-config (not a copy

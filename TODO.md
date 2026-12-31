@@ -176,8 +176,10 @@ decision as made by changing "Recommended" to "Decided" and noting it in the Dec
 
 **Dev feature and Neovim**
 - [ ] **`omniladder-dev` feature.** Recommended: build it as proposed: direnv + nix-direnv, nix-ld,
-  podman with `dockerCompat`, gcc, tree-sitter, gh, lazygit, fd, just, nixd. This also closes the
-  Phase 1 "Dev feature" item. Language toolchains stay out until a week of use shows what is needed.
+  gcc, tree-sitter, gh, lazygit, fd, just, nixd. This also closes the
+  Phase 1 "Dev feature" item. Language toolchains are in `src/packaging/`.
+  Podman with `dockerCompat` is its own feature (`podman`), turned on by the laptop role.
+  direnv + nix-direnv are done: the `direnv` feature, on for the laptop, with a `use-<name>` alias per language bundle.
 - [x] **Neovim edit loop.** Decided 2026-12-31: `~/.config/nvim` links to `~/configs/nvim-config`
   with `mkOutOfStoreSymlink` (same pattern as nirimon). Edits apply on nvim restart with no commit
   or switch. The `nvim-config` flake input is gone, so the config is no longer pinned.
@@ -186,7 +188,7 @@ decision as made by changing "Recommended" to "Decided" and noting it in the Dec
 
 **Daily convenience** (pick each; "Recommended" is the default if you do nothing)
 - [x] **File explorer.** Decided 2026-12-31: yazi (`catp-yazi`) in a wezterm window, on Super+E and for opening folders. Nautilus (`catp-nautilus`) is the backup, on Super+1.
-- [ ] **Editor.** Recommended: nvim for `$EDITOR` and Super+D. Keep VS Code installed but unbound.
+- [x] **Editor.** Decided 2026-12-31: nvim for `$EDITOR`, `edit` and Super+D. VS Code stays installed but unbound.
 - [ ] **Clipboard history** (cliphist into wofi). Recommended: defer until the lack is felt.
 - [ ] **Wi-Fi indicator.** Recommended: a network module in `catp-waybar`.
 - [x] **Dark mode.** Decided 2026-12-31: `gtk.colorScheme = "dark"` in the `laptop-station` role.
@@ -224,7 +226,7 @@ Phase 0 deliverable verified 2026-12-26: `nix flake check ./src` passes.
 - [x] Workstation role baseline (`laptop-station` role)
 - [x] Home-manager config: zsh, nvim, tmux, git (omniladder-zsh, omniladder-nvim, catp-tmux, omniladder-git)
 - [x] niri desktop config (migrated from CatP to sunset-niri theme; see Needs Manual Testing for unverified binds)
-- [ ] Dev feature: JavaScript, TypeScript, Go, Rust, C, C++, Python, Java toolchains (no `dev` feature exists yet)
+- [x] Language toolchains: JavaScript, TypeScript, Go, Rust, C, C++, C#, Python, Java, Ruby, Lua, Nix (one bundle each in `src/packaging/`; shared databases and frontend tools in `src/packaging/fullstack`; not turned on for the laptop yet)
 - [ ] Admin feature: deploy-rs, agenix access (devshell has these for flake work; no host-level admin feature)
 - [x] Notification daemon: dropped on purpose (mako removed from `sunset-niri`; notifications are off). See Decision Log 2026-12-31.
 - [~] Screen lock + idle management (sunset-hyprlock lock screen, sway-idle: idle lock, display off, lock before suspend). Manual lock works. The idle side was wrongly marked verified: swayidle could not find hyprlock or niri (reproduced 2026-12-31 with `loginctl lock-session`). Fixed; lock on idle, display off and `loginctl lock-session` verified on hardware 2026-12-31 (idle timers tested with shortened times). Still to check: the screen is locked after a suspend (lid close), since nothing makes suspend wait for the lock.
@@ -235,7 +237,7 @@ Phase 0 deliverable verified 2026-12-26: `nix flake check ./src` passes.
 - [x] Test in VM: verified 2026-12-26
 - [x] Deploy to laptop: this machine (`Dustin-Vivobook-Nix`) is running NixOS 26.05 from this repo day-to-day
 
-**Deliverable**: Laptop runs from this repo, desktop works, dev tools available — mostly met; dev toolchains feature still missing
+**Deliverable**: Laptop runs from this repo, desktop works, dev tools available — mostly met; toolchains are in `src/packaging/`, not turned on yet
 
 **Fixes from CatP**:
 - [x] experimental-features in nix.conf, not flake outputs (set per-system in machines.nix, not a flake-wide setting)

@@ -40,6 +40,7 @@ git commit -m "Update flake inputs ($(date +%Y-%m))"
 ├── flake-parts/           # Flake-parts modules: devShells, formatter, checks
 ├── hosts/                 # Hardware facts per machine (see hosts/README.md)
 ├── roles/                 # Entrypoint per machine (see roles/README.md)
+├── packaging/             # Tool bundles for one kind of work (see packaging/README.md)
 ├── modules/               # Shared system-level setup, e.g. users (see modules/README.md)
 ```
 

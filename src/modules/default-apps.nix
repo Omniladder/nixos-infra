@@ -16,6 +16,10 @@ in
     terminal = slot "Default terminal.";
     fileExplorer = slot "Default file explorer.";
     editor = slot "Default editor.";
+    browser2 = slot "Backup web browser.";
+    terminal2 = slot "Backup terminal.";
+    fileExplorer2 = slot "Backup file explorer.";
+    editor2 = slot "Backup editor.";
     appLauncher = slot "Default app launcher (opened to find and start programs).";
     screenLock = slot "Command that locks the screen.";
     powerMenu = slot "Command that opens the power menu (lock, logout, suspend, reboot, shutdown).";

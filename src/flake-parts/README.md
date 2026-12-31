@@ -4,7 +4,8 @@ Flake-parts modules that define the flake's outputs: `nixosConfigurations`, `dev
 
 `src/flake.nix` loads each file through its `imports` list. Each file covers one output:
 
-- `devshell.nix`: the development shell
+- `devshell.nix`: the development shell for this repo
+- `language-shells.nix`: one shell per bundle in `packaging/`, e.g. `nix develop .#py`
 - `formatter.nix`: the code formatter (nixfmt)
 - `checks.nix`: tests and lints
 
