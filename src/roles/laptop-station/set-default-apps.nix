@@ -55,6 +55,26 @@ let
       exec wlogout
     '';
   };
+  # Toggles the clipboard history menu. Picking an entry copies it again, ready to paste.
+  # The history itself is recorded by features/cliphist.
+  clipboardHistoryToggle = pkgs.writeShellApplication {
+    name = "clipboard-history-toggle";
+    runtimeInputs = [
+      pkgs.cliphist
+      pkgs.procps
+      pkgs.wl-clipboard
+      pkgs.wofi
+    ];
+    text = ''
+      pkill -KILL -f '^[^ ]*wofi --dmenu --prompt Clipboard' && exit 0
+      # Closing the menu without a pick makes wofi fail; leave the clipboard alone then.
+      # One column, since wofi's own config is a grid for app icons.
+      entry=$(cliphist list | wofi --dmenu --prompt Clipboard --columns 1 --lines 12 \
+        --insensitive --no-custom-entry --cache-file /dev/null) || exit 0
+      [ -n "$entry" ] || exit 0
+      cliphist decode <<< "$entry" | wl-copy
+    '';
+  };
 in
 {
   imports = [ ../../modules/default-apps.nix ];
@@ -76,6 +96,7 @@ in
     appLauncher = lib.getExe appLauncherToggle;
     screenLock = lib.getExe screenLockCommand;
     powerMenu = lib.getExe powerMenuToggle;
+    clipboardHistory = lib.getExe clipboardHistoryToggle;
     # Notifications (features/catp-swaync): the toggle opens or closes the notification center,
     # and the status command feeds the waybar bell.
     notificationCenter = "swaync-client --toggle-panel --skip-wait";
@@ -93,6 +114,7 @@ in
     lock = d.screenLock;
     power = d.powerMenu;
     notifications = d.notificationCenter;
+    clipboard = d.clipboardHistory;
 
     # Backups: the same name with a 2.
     browser2 = d.browser2;

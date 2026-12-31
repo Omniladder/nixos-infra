@@ -11,6 +11,7 @@
 #   leader+Q           terminal          leader+O     browser
 #   leader+E           file explorer     leader+D     editor
 #   leader+\           lock screen (my.default-apps.screenLock)
+#   leader+Ctrl+V      clipboard history (my.default-apps.clipboardHistory)
 #   leader+0..9        default0..default9 (leader+1..9 are no longer workspace binds)
 # A default that is null gets no bind.
 #
@@ -47,6 +48,7 @@ let
         (bind "D" "Editor" d.editor)
         (bind "Backslash" "Lock Screen" d.screenLock)
         (bind "N" "Notifications" d.notificationCenter)
+        (bind "Ctrl+V" "Clipboard History" d.clipboardHistory)
       ]
       ++ map (n: bind (toString n) "Default App ${toString n}" d."default${toString n}") (lib.range 0 9)
     )

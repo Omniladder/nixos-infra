@@ -30,6 +30,7 @@
     ../../features/catp-waybar # top bar (launcher, workspaces, clock, volume, brightness, network, battery)
     ../../features/catp-swaync # notification daemon + center (swaync) in the catp theme
     ../../features/catp-sddm # SDDM login screen + catp theme
+    ../../features/cliphist # clipboard history (Super+Ctrl+V)
     ../../features/displaylink # DisplayLink USB display driver (needs the zip in the store; see the feature)
     ../../features/direnv # enters a project's dev shell on cd; use-py etc. set it up
     ../../features/podman # containers (podman, plus docker as an alias)
@@ -122,6 +123,7 @@
     "catp-gtk"
     "catp-qt"
     "catp-sddm"
+    "cliphist"
     "displaylink"
     "direnv"
     "podman"

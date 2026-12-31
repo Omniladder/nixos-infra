@@ -169,10 +169,9 @@ decision as made by changing "Recommended" to "Decided" and noting it in the Dec
 **Fixes first**
 - [x] **Polkit agent.** Decided 2026-12-31: Soteria (`security.soteria`), set in the `laptop-station` role.
   Shows the password window when a graphical app asks for admin rights.
-- [ ] **Eww red screen.** Lock button goes red and needs a power-button hold; other lock paths work.
-  Current fix (untested): `screenLock` wrapper in `set-default-apps.nix` starts hyprlock with
-  `setsid -f`, and all lock paths use it. Recheck: click the eww lock button and read
-  `journalctl --user -b` and `eww logs` right after. Not a decided fix until that test passes.
+- [x] **Eww red screen.** Decided 2026-12-31: the `screenLock` wrapper in `set-default-apps.nix` starts
+  hyprlock with `setsid -f`, and all lock paths use it. The eww lock button used to go red and need a
+  power-button hold; the user tested it on hardware 2026-12-31 and it works.
 
 **Dev feature and Neovim**
 - [ ] **`omniladder-dev` feature.** Recommended: build it as proposed: direnv + nix-direnv, nix-ld,
@@ -183,14 +182,13 @@ decision as made by changing "Recommended" to "Decided" and noting it in the Dec
 - [x] **Neovim edit loop.** Decided 2026-12-31: `~/.config/nvim` links to `~/configs/nvim-config`
   with `mkOutOfStoreSymlink` (same pattern as nirimon). Edits apply on nvim restart with no commit
   or switch. The `nvim-config` flake input is gone, so the config is no longer pinned.
-- [ ] **Treesitter.** `auto_install`, `highlight`, `indent` and `foldexpr` do not match the current
-  plugin. Recommended: update them to the current API, and get a C compiler from the dev feature.
+- [x] **Treesitter.** Done 2026-12-31 in `nvim-config` (`lua/user/treesitter.lua`): moved to the current plugin API.
 
 **Daily convenience** (pick each; "Recommended" is the default if you do nothing)
 - [x] **File explorer.** Decided 2026-12-31: yazi (`catp-yazi`) in a wezterm window, on Super+E and for opening folders. Nautilus (`catp-nautilus`) is the backup, on Super+1.
 - [x] **Editor.** Decided 2026-12-31: nvim for `$EDITOR`, `edit` and Super+D. VS Code stays installed but unbound.
-- [ ] **Clipboard history** (cliphist into wofi). Recommended: defer until the lack is felt.
-- [ ] **Wi-Fi indicator.** Recommended: a network module in `catp-waybar`.
+- [x] **Clipboard history.** Decided 2026-12-31: the `cliphist` feature records copies, and Super+Ctrl+V picks one in wofi.
+- [x] **Wi-Fi indicator.** Decided 2026-12-31: a network module in `catp-waybar`.
 - [x] **Dark mode.** Decided 2026-12-31: `gtk.colorScheme = "dark"` in the `laptop-station` role.
 - [x] **App theming.** Decided 2026-12-31: `catp-gtk` and `catp-qt` put GTK and Qt apps in the catp palette.
 - [ ] **tmux.** Recommended: mouse on, scrollback raised from 2,000 to 50,000 lines.

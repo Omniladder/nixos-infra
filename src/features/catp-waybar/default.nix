@@ -3,7 +3,7 @@
 # Layout:
 #   left    app launcher (my.default-apps.appLauncher), current output, workspaces (niri)
 #   center  clock
-#   right   brightness bar, volume bar, battery, power button
+#   right   brightness bar, volume bar, notifications, network, battery, power button
 #
 # Volume and brightness show a level bar and change by scrolling over them (scroll up = louder or
 # brighter, scroll down = quieter or dimmer); clicking the volume module toggles mute. The helper
@@ -118,6 +118,28 @@ let
       tooltip = false;
     };
 
+    # Wi-Fi (or wired) status. No interface is named, so waybar follows the one with the default route.
+    "network" = {
+      interval = 10;
+      format-wifi = "{icon} {essid}";
+      format-ethernet = "󰈀 Wired";
+      format-linked = "󰤩 No IP";
+      format-disconnected = "󰤮 Offline";
+      format-disabled = "󰤮 Off";
+      # Weakest to strongest signal.
+      format-icons = [
+        "󰤯"
+        "󰤟"
+        "󰤢"
+        "󰤥"
+        "󰤨"
+      ];
+      max-length = 20;
+      tooltip-format-wifi = "{essid} · {signalStrength}% · {ipaddr}";
+      tooltip-format-ethernet = "{ifname} · {ipaddr}";
+      tooltip-format-disconnected = "Not connected";
+    };
+
     "battery" = {
       interval = 30;
       states = {
@@ -161,6 +183,7 @@ let
   ]
   ++ lib.optional hasNotifications "custom/notifications"
   ++ [
+    "network"
     "battery"
     "custom/power"
   ];
