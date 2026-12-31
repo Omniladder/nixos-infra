@@ -21,6 +21,8 @@ in
           settings.font_size = 14.0;
           settings.enable_tab_bar = false;
           settings.color_scheme = "Catppuccin Mocha";
+          # Keep the session's SSH_AUTH_SOCK (gcr); wezterm's own per-process socket goes stale in tmux.
+          settings.mux_enable_ssh_agent = false;
         };
       }
     ];
