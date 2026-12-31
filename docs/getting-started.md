@@ -161,8 +161,9 @@ A new install makes a new SSH host key. Secrets are encrypted to host keys, so t
 can't decrypt them until it's added to `secrets/secrets.nix` and the secrets are re-encrypted.
 This is the "install first, rekey after" route. The startup guide (step 3) has the full detail.
 
-1. Install normally. agenix will probably print a decryption error for that secret, but you can
-   still log in with the `hashedPassword` password.
+1. Install normally. agenix will probably print a decryption error for that secret. The repo holds
+   no login password, so set one before the first reboot or you can't log in:
+   `nixos-enter --root /mnt -c 'passwd omniladder'`
 2. On the new system, get the host key: `cat /etc/ssh/ssh_host_ed25519_key.pub`
 3. Add that key to `secrets/secrets.nix` and run `agenix -r`. This must be done somewhere that has
    your personal private key. If the laptop is your only machine, restore `~/.ssh` from the backup
